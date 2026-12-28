@@ -2,7 +2,8 @@
 // Tout le contenu est écrit à l'avance : aucune IA ne génère de texte en direct.
 // Exercice fictif : aucune vraie entreprise, aucun vrai numéro, aucune vraie voix clonée.
 // Les fichiers audio sont enregistrés avec l'accord des personnes. Tant qu'un audio
-// n'existe pas, l'application affiche le texte en sous-titres.
+// n'existe pas, une voix de synthèse lit le texte, toujours affiché en sous-titres.
+// « pression: true » marque les phrases où l'appelant met la pression : il parle plus vite.
 
 const TECHNIQUES = {
   urgence: {
@@ -25,16 +26,16 @@ const TECHNIQUES = {
 
 const SCENARIOS = [
   {
-    id: "argent-par-erreur",
+    id: "faux-agent-facture",
     langue: "fr",
-    titre: "L'argent envoyé par erreur",
+    titre: "Le faux agent et la facture internet",
     duree: "Environ 1 minute",
-    techniques: ["urgence", "emotion"],
+    techniques: ["autorite", "urgence"],
 
     // Histoire racontée par le narrateur avant l'appel (voix off)
     intro: [
       {
-        texte: "Il est 19 heures. Vous rentrez du marché, les bras chargés.",
+        texte: "Il est 19 heures. Vous êtes chez vous, la journée est finie.",
         audio: "audio/fr/s1-narrateur-1.mp3",
       },
       {
@@ -45,13 +46,13 @@ const SCENARIOS = [
 
     // Faux SMS affiché avant l'appel
     sms: {
-      expediteur: "Transfert",
-      texte: "Vous avez reçu 25 000 F.",
+      expediteur: "Info facture",
+      texte: "Rappel : votre facture internet est impayée. Coupure prévue aujourd'hui.",
     },
 
     // Ce qui s'affiche sur l'écran d'appel entrant (jamais un vrai numéro)
     appelant: {
-      affichage: "Numéro inconnu",
+      affichage: "Numéro masqué",
     },
 
     // L'appel, découpé en moments
@@ -59,21 +60,22 @@ const SCENARIOS = [
       debut: {
         repliques: [
           {
-            texte: "Bonjour, excusez-moi, je viens de vous envoyer 25 000 francs par erreur.",
+            texte: "Bonsoir, je suis monsieur Ndiaye, du service client de votre opérateur.",
             audio: "audio/fr/s1-appelant-1.mp3",
           },
           {
-            texte: "C'est l'argent de l'ordonnance de ma mère, elle attend à la pharmacie.",
+            texte: "Votre facture internet n'est pas payée. Votre connexion sera coupée ce soir.",
             audio: "audio/fr/s1-appelant-2.mp3",
           },
           {
-            texte: "Renvoyez-le maintenant, s'il vous plaît, je n'ai plus de temps.",
+            texte: "Pour éviter la coupure, donnez-moi le numéro de la personne qui paie la facture du wifi.",
             audio: "audio/fr/s1-appelant-3.mp3",
+            pression: true,
           },
         ],
         choix: [
-          { texte: "Je vous renvoie l'argent tout de suite", suite: "fin:piege" },
-          { texte: "Je vérifie d'abord mon solde", suite: "insiste" },
+          { texte: "D'accord, je vous donne son numéro", suite: "fin:piege" },
+          { texte: "Je préfère rappeler le service client moi-même", suite: "insiste" },
           { texte: "Raccrocher et vérifier", suite: "fin:sure", raccroche: true },
         ],
       },
@@ -81,13 +83,14 @@ const SCENARIOS = [
       insiste: {
         repliques: [
           {
-            texte: "Non, non, pas besoin de vérifier ! Ma mère pleure à la pharmacie, chaque minute compte !",
+            texte: "Si vous ne me donnez pas ce numéro, je ne pourrai plus rien faire. La coupure est dans dix minutes !",
             audio: "audio/fr/s1-appelant-4.mp3",
+            pression: true,
           },
         ],
         choix: [
-          { texte: "D'accord, je renvoie l'argent", suite: "fin:piege" },
-          { texte: "Je regarde quand même mon solde", suite: "fin:verifie", raccroche: true },
+          { texte: "Bon, je vous donne son numéro", suite: "fin:piege" },
+          { texte: "Je raccroche et j'appelle le numéro écrit sur ma facture", suite: "fin:verifie", raccroche: true },
         ],
       },
     },
@@ -98,37 +101,35 @@ const SCENARIOS = [
         resultat: "piege",
         points: 0,
         titre: "Vous vous êtes fait piéger",
-        message: "Le SMS était faux : aucun argent n'était arrivé. Les 25 000 F que vous avez envoyés étaient les vôtres.",
-        technique: "urgence",
+        message: "Il n'y avait aucune facture impayée. Avec ce numéro, l'escroc va appeler la personne qui paie la facture et lui réclamer de l'argent ou un code, en se servant de votre appel pour paraître crédible.",
+        technique: "autorite",
       },
       verifie: {
         resultat: "verifie",
         points: 1,
         titre: "Bien vu : vous avez vérifié",
-        message: "Votre solde montre qu'aucun argent n'est arrivé. Le SMS était faux. La prochaine fois, raccrochez dès qu'on vous presse.",
-        solde: "Aucun dépôt de 25 000 F reçu.",
-        technique: "emotion",
+        message: "En rappelant le numéro officiel écrit sur votre facture, vous apprenez que tout est payé. La prochaine fois, raccrochez dès qu'un inconnu vous demande le numéro d'un proche.",
+        technique: "urgence",
       },
       sure: {
         resultat: "sure",
         points: 2,
         titre: "Réaction sûre",
-        message: "Vous avez raccroché avant de céder à la pression. C'est le meilleur réflexe.",
-        solde: "Aucun dépôt de 25 000 F reçu.",
+        message: "Vous avez raccroché sans donner le numéro. C'est le meilleur réflexe : on ne donne jamais le numéro d'un proche à un inconnu.",
         technique: null,
       },
     },
 
     // Débriefing affiché après chaque fin
     debriefing: {
-      momentPression: "« Renvoyez-le maintenant, s'il vous plaît, je n'ai plus de temps. »",
-      techniques: ["urgence", "emotion"],
-      explication: "La pression venait de l'urgence (« maintenant », « plus de temps ») et de l'émotion (la mère malade à la pharmacie).",
+      momentPression: "« Pour éviter la coupure, donnez-moi le numéro de la personne qui paie la facture du wifi. »",
+      techniques: ["autorite", "urgence"],
+      explication: "L'appelant se présente comme un agent officiel (l'autorité) et menace de couper votre connexion ce soir (l'urgence). Le faux SMS juste avant rend son histoire plus crédible.",
       bonneReaction: [
-        "Ne rien renvoyer pendant l'appel.",
-        "Vérifier son solde dans l'application ou le menu officiel de son opérateur.",
-        "En cas de doute, contacter l'opérateur par son numéro officiel.",
-        "Même si l'argent est bien arrivé, demander à l'opérateur d'annuler l'envoi plutôt que de le renvoyer soi-même.",
+        "Ne jamais donner le numéro, le nom ou les informations d'un proche à quelqu'un qui vous appelle.",
+        "Un vrai service client a déjà les coordonnées du titulaire de l'abonnement : il n'a pas besoin de vous les demander.",
+        "Raccrocher, puis rappeler soi-même le service client avec le numéro officiel écrit sur la facture.",
+        "Prévenir la personne qui paie la facture qu'un faux agent a appelé.",
       ],
     },
   },
