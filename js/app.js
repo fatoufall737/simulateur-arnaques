@@ -56,9 +56,14 @@ const PRENOMS_VOIX = {
   femme: ["hortense", "julie", "denise", "eloise", "éloïse", "amelie", "amélie", "audrey", "aurelie", "aurélie", "marie", "virginie", "celine", "céline", "google", "female", "femme"],
 };
 
+// Voix françaises de l'appareil, en préférant le français de France (fr-FR)
+// aux autres variantes (Canada, Belgique, Suisse)
 function voixFrancaises() {
   if (!("speechSynthesis" in window)) return [];
-  return window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("fr"));
+  const langue = (v) => v.lang.toLowerCase().replace("_", "-");
+  const toutes = window.speechSynthesis.getVoices().filter((v) => langue(v).startsWith("fr"));
+  const france = toutes.filter((v) => langue(v) === "fr-fr");
+  return france.length > 0 ? france : toutes;
 }
 
 function choisirVoix(genre) {
@@ -70,10 +75,18 @@ function choisirVoix(genre) {
   return genre === "homme" ? voix[voix.length - 1] : voix[0];
 }
 
-// Charge la liste des voix à l'avance (Chrome la remplit après un court délai)
-if ("speechSynthesis" in window) {
-  window.speechSynthesis.getVoices();
-  window.speechSynthesis.addEventListener("voiceschanged", () => window.speechSynthesis.getVoices());
+// Les téléphones chargent leurs voix avec un peu de retard : on les attend
+// au plus 2 secondes avant de commencer l'exercice.
+function voixPretes() {
+  return new Promise((resolve) => {
+    if (!("speechSynthesis" in window)) return resolve();
+    if (window.speechSynthesis.getVoices().length > 0) return resolve();
+    const fin = setTimeout(resolve, 2000);
+    window.speechSynthesis.addEventListener("voiceschanged", () => {
+      clearTimeout(fin);
+      resolve();
+    }, { once: true });
+  });
 }
 
 function parler(phrase, role, terminer) {
@@ -83,10 +96,18 @@ function parler(phrase, role, terminer) {
     return;
   }
   const reglages = REGLAGES_VOIX[role] || REGLAGES_VOIX.narrateur;
-  const enonce = new SpeechSynthesisUtterance(texte);
-  enonce.lang = "fr-FR";
   const voix = choisirVoix(reglages.genre);
-  if (voix) enonce.voice = voix;
+
+  // Pas de voix française sur cet appareil : plutôt que de lire le français
+  // avec un accent étranger, on laisse seulement les sous-titres.
+  if (!voix) {
+    setTimeout(terminer, dureeLecture(texte));
+    return;
+  }
+
+  const enonce = new SpeechSynthesisUtterance(texte);
+  enonce.lang = voix.lang;
+  enonce.voice = voix;
 
   // Si le narrateur et l'appelant tombent sur la même voix, on grave davantage l'appelant
   const memeVoix = voix && voix === choisirVoix(REGLAGES_VOIX.narrateur.genre);
@@ -412,7 +433,7 @@ $("btn-commencer").addEventListener("click", () => {
     const Contexte = window.AudioContext || window.webkitAudioContext;
     if (Contexte) contexteAudio = new Contexte();
   }
-  lancerExercice();
+  voixPretes().then(lancerExercice);
 });
 $("btn-decrocher").addEventListener("click", decrocher);
 $("btn-refuser").addEventListener("click", raccrocher);
