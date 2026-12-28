@@ -1,7 +1,6 @@
 // Simulateur d'arnaques vocales : logique de l'application.
-// Étape 3 : histoire du narrateur, faux SMS, sonnerie, décrocher et raccrocher,
-// avec une voix de synthèse provisoire tant que les enregistrements n'existent pas.
-// Les choix et le débriefing complet arrivent à l'étape 4.
+// Déroulé : histoire du narrateur, faux SMS, sonnerie, appel, choix, débriefing et score.
+// Une voix de synthèse provisoire lit le texte tant que les enregistrements n'existent pas.
 
 const scenario = SCENARIOS[0];
 const $ = (id) => document.getElementById(id);
@@ -14,12 +13,20 @@ let chronoTimer = null;
 let sonnerieTimer = null;
 let contexteAudio = null;
 
+const CLE_HISTORIQUE = "simulateur-arnaques:historique";
+
 // ---------- Outils ----------
 
 function afficher(idEcran) {
   document.querySelectorAll(".ecran").forEach((ecran) => {
     ecran.classList.toggle("actif", ecran.id === idEcran);
   });
+}
+
+// Espaces insécables du français : « ! », « ? », « : » et les guillemets
+// ne passent jamais seuls à la ligne
+function typo(texte) {
+  return texte.replace(/ ([!?:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
 }
 
 function attendre(ms) {
@@ -33,15 +40,34 @@ function dureeLecture(texte) {
 
 // Voix de synthèse provisoire : le navigateur lit le texte écrit à l'avance,
 // en attendant les vrais enregistrements. Ce n'est la voix clonée de personne.
+// Le narrateur et l'appelant ont chacun leur voix : une voix de femme pour le
+// narrateur, une voix d'homme pour l'appelant, si l'ordinateur en a une.
 const REGLAGES_VOIX = {
-  narrateur: { vitesse: 0.95, hauteur: 1 },
-  appelant: { vitesse: 1.1, hauteur: 0.9 },
+  narrateur: { genre: "femme", vitesse: 0.95, hauteur: 1 },
+  appelant: { genre: "homme", vitesse: 1.05, hauteur: 0.85 },
 };
 
-function voixFrancaise() {
-  if (!("speechSynthesis" in window)) return null;
-  const voix = window.speechSynthesis.getVoices();
-  return voix.find((v) => v.lang === "fr-FR") || voix.find((v) => v.lang.startsWith("fr")) || null;
+// Phrase de pression : l'appelant accélère, comme un vrai escroc
+const VITESSE_PRESSION = 1.25;
+
+// Prénoms des voix françaises courantes (Windows, Chrome, Edge, Android, Apple)
+const PRENOMS_VOIX = {
+  homme: ["paul", "henri", "claude", "thomas", "daniel", "nicolas", "antoine", "remy", "rémy", "gerard", "gérard", "jean", "alain", "fabrice", "male", "homme"],
+  femme: ["hortense", "julie", "denise", "eloise", "éloïse", "amelie", "amélie", "audrey", "aurelie", "aurélie", "marie", "virginie", "celine", "céline", "google", "female", "femme"],
+};
+
+function voixFrancaises() {
+  if (!("speechSynthesis" in window)) return [];
+  return window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("fr"));
+}
+
+function choisirVoix(genre) {
+  const voix = voixFrancaises();
+  if (voix.length === 0) return null;
+  const trouvee = voix.find((v) => PRENOMS_VOIX[genre].some((prenom) => v.name.toLowerCase().includes(prenom)));
+  if (trouvee) return trouvee;
+  // Aucune voix reconnue : on prend des voix différentes pour le narrateur et l'appelant
+  return genre === "homme" ? voix[voix.length - 1] : voix[0];
 }
 
 // Charge la liste des voix à l'avance (Chrome la remplit après un court délai)
@@ -50,18 +76,23 @@ if ("speechSynthesis" in window) {
   window.speechSynthesis.addEventListener("voiceschanged", () => window.speechSynthesis.getVoices());
 }
 
-function parler(texte, role, terminer) {
+function parler(phrase, role, terminer) {
+  const texte = phrase.texte;
   if (!("speechSynthesis" in window)) {
     setTimeout(terminer, dureeLecture(texte));
     return;
   }
-  const enonce = new SpeechSynthesisUtterance(texte);
   const reglages = REGLAGES_VOIX[role] || REGLAGES_VOIX.narrateur;
+  const enonce = new SpeechSynthesisUtterance(texte);
   enonce.lang = "fr-FR";
-  const voix = voixFrancaise();
+  const voix = choisirVoix(reglages.genre);
   if (voix) enonce.voice = voix;
-  enonce.rate = reglages.vitesse;
-  enonce.pitch = reglages.hauteur;
+
+  // Si le narrateur et l'appelant tombent sur la même voix, on grave davantage l'appelant
+  const memeVoix = voix && voix === choisirVoix(REGLAGES_VOIX.narrateur.genre);
+  enonce.pitch = role === "appelant" && memeVoix ? 0.6 : reglages.hauteur;
+  enonce.rate = phrase.pression ? VITESSE_PRESSION : reglages.vitesse;
+
   enonce.onend = terminer;
   enonce.onerror = () => setTimeout(terminer, dureeLecture(texte));
   window.speechSynthesis.cancel();
@@ -85,7 +116,7 @@ function jouer(phrase, role) {
     audio.addEventListener("ended", terminer);
     audio.addEventListener("error", () => {
       // Pas encore d'enregistrement : la voix de synthèse prend le relais
-      if (audioEnCours === audio) parler(phrase.texte, role, terminer);
+      if (audioEnCours === audio) parler(phrase, role, terminer);
     });
     audio.play().catch(() => {
       // Lecture refusée : l'événement "error" prend le relais
@@ -171,14 +202,14 @@ async function lancerExercice() {
   // 1. L'histoire racontée par le narrateur
   afficher("ecran-intro");
   for (const phrase of scenario.intro) {
-    $("narration").textContent = phrase.texte;
+    $("narration").textContent = typo(phrase.texte);
     await jouer(phrase, "narrateur");
     if (maSession !== session) return;
   }
 
   // 2. Le faux SMS
   $("sms-expediteur").textContent = scenario.sms.expediteur;
-  $("sms-texte").textContent = scenario.sms.texte;
+  $("sms-texte").textContent = typo(scenario.sms.texte);
   afficher("ecran-sms");
   if (navigator.vibrate) navigator.vibrate(200);
   await attendre(3000);
@@ -206,9 +237,10 @@ async function decrocher() {
 async function jouerEtape(nomEtape, maSession) {
   const etape = scenario.etapes[nomEtape];
   const ondes = $("ondes");
+  $("choix").innerHTML = "";
 
   for (const replique of etape.repliques) {
-    $("sous-titre").textContent = replique.texte;
+    $("sous-titre").textContent = typo(replique.texte);
     ondes.classList.add("parle");
     await jouer(replique, "appelant");
     ondes.classList.remove("parle");
@@ -216,22 +248,151 @@ async function jouerEtape(nomEtape, maSession) {
     await attendre(400);
   }
 
-  // Étape 4 : les choix s'afficheront ici.
-  // Pour l'instant, l'appelant attend votre réponse : vous pouvez raccrocher.
+  afficherChoix(etape, maSession);
 }
 
-function raccrocher() {
+// Affiche les réponses possibles sous le sous-titre
+function afficherChoix(etape, maSession) {
+  const zone = $("choix");
+  zone.innerHTML = "";
+  etape.choix.forEach((choix) => {
+    const bouton = document.createElement("button");
+    bouton.className = "btn-choix";
+    bouton.textContent = typo(choix.texte);
+    bouton.addEventListener("click", () => choisir(choix, maSession));
+    zone.appendChild(bouton);
+  });
+  zone.querySelector("button").focus();
+}
+
+function choisir(choix, maSession) {
+  if (maSession !== session) return;
+  $("choix").innerHTML = "";
+
+  if (choix.suite.startsWith("fin:")) {
+    terminerAppel(choix.suite.slice(4));
+  } else {
+    jouerEtape(choix.suite, maSession);
+  }
+}
+
+// Arrête tout ce qui tourne pendant l'appel
+function couperAppel() {
   session += 1;
   arreterSonnerie();
   arreterAudio();
   arreterChrono();
   $("ondes").classList.remove("parle");
+  $("choix").innerHTML = "";
+}
 
-  // Étape 4 : ici viendra le débriefing complet.
-  $("fin-titre").textContent = "Vous avez raccroché";
-  $("fin-message").textContent = "Le débriefing arrive à l'étape suivante.";
-  $("debriefing").innerHTML = "";
+// Raccrocher à n'importe quel moment est toujours la réaction sûre
+function raccrocher() {
+  terminerAppel("sure");
+}
+
+function terminerAppel(nomFin) {
+  couperAppel();
+  const fin = scenario.fins[nomFin];
+  const total = enregistrerResultat(fin);
+  afficherDebriefing(fin, total);
+}
+
+// ---------- Score, gardé sur le téléphone (localStorage) ----------
+
+function lireHistorique() {
+  try {
+    return JSON.parse(localStorage.getItem(CLE_HISTORIQUE)) || [];
+  } catch (erreur) {
+    return [];
+  }
+}
+
+function enregistrerResultat(fin) {
+  const historique = lireHistorique();
+  historique.push({
+    scenario: scenario.id,
+    resultat: fin.resultat,
+    points: fin.points,
+    technique: fin.technique,
+    date: new Date().toISOString(),
+  });
+  try {
+    localStorage.setItem(CLE_HISTORIQUE, JSON.stringify(historique));
+  } catch (erreur) {
+    // Stockage indisponible (navigation privée) : le score n'est simplement pas gardé
+  }
+  return {
+    points: historique.reduce((somme, partie) => somme + partie.points, 0),
+    appels: historique.length,
+  };
+}
+
+// ---------- Débriefing ----------
+
+function element(balise, classe, texte) {
+  const el = document.createElement(balise);
+  if (classe) el.className = classe;
+  if (texte) el.textContent = typo(texte);
+  return el;
+}
+
+function afficherDebriefing(fin, total) {
+  const debrief = scenario.debriefing;
+  const ecran = $("ecran-fin");
+  ecran.dataset.resultat = fin.resultat;
+
+  $("fin-titre").textContent = typo(fin.titre);
+  $("fin-message").textContent = typo(fin.message);
+
+  const zone = $("debriefing");
+  zone.innerHTML = "";
+
+  // Le solde, quand la personne l'a vérifié
+  if (fin.solde) {
+    const solde = element("div", "bloc-solde");
+    solde.appendChild(element("p", "bloc-label", "Votre solde"));
+    solde.appendChild(element("p", "solde-texte", fin.solde));
+    zone.appendChild(solde);
+  }
+
+  // Le moment de pression
+  const pression = element("div", "bloc");
+  pression.appendChild(element("h2", null, "Le moment de pression"));
+  pression.appendChild(element("blockquote", null, debrief.momentPression));
+  zone.appendChild(pression);
+
+  // Les techniques utilisées
+  const techniques = element("div", "bloc");
+  techniques.appendChild(element("h2", null, "Les techniques utilisées"));
+  techniques.appendChild(element("p", null, debrief.explication));
+  const liste = element("ul", "liste-techniques");
+  debrief.techniques.forEach((cle) => {
+    const technique = TECHNIQUES[cle];
+    const item = element("li");
+    item.appendChild(element("strong", null, technique.nom));
+    item.appendChild(element("span", null, technique.explication));
+    liste.appendChild(item);
+  });
+  techniques.appendChild(liste);
+  zone.appendChild(techniques);
+
+  // La bonne réaction
+  const reaction = element("div", "bloc");
+  reaction.appendChild(element("h2", null, "La bonne réaction"));
+  const etapes = element("ol", "liste-reaction");
+  debrief.bonneReaction.forEach((texte) => etapes.appendChild(element("li", null, texte)));
+  reaction.appendChild(etapes);
+  zone.appendChild(reaction);
+
+  // Le score
+  const score = element("p", "score");
+  const gagnes = fin.points > 1 ? `+${fin.points} points` : `+${fin.points} point`;
+  score.textContent = `${gagnes} · Total : ${total.points} point${total.points > 1 ? "s" : ""} en ${total.appels} appel${total.appels > 1 ? "s" : ""}`;
+  zone.appendChild(score);
+
   afficher("ecran-fin");
+  ecran.scrollTop = 0;
 }
 
 function recommencer() {

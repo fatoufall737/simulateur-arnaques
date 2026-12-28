@@ -43,53 +43,127 @@ body {
   padding-block: 0.9rem;
 }
 
-/* Le téléphone */
+/* Le téléphone : un smartphone Android récent, générique (aucune marque) */
 .telephone {
   position: relative;
   width: 100%;
-  max-width: 390px;
-  height: min(780px, calc(100vh - 6rem));
+  max-width: 380px;
+  height: min(800px, calc(100vh - 6rem));
   min-height: 560px;
   margin: 1.25rem auto;
-  border-radius: 2.5rem;
-  border: 10px solid #0d1418;
+  border-radius: 2.6rem;
+  border: 5px solid #05080a;
+  outline: 2px solid #3a4248;
   background: linear-gradient(180deg, var(--ecran-clair), var(--ecran) 55%);
   color: var(--texte);
   overflow: hidden;
   box-shadow: 0 24px 48px rgba(13, 20, 24, 0.35);
 }
 
+/* Petite caméra ronde au centre, en haut de l'écran */
+.camera {
+  position: absolute;
+  top: 0.7rem;
+  left: 50%;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-left: -0.4rem;
+  border-radius: 50%;
+  background: #05080a;
+  box-shadow: inset 0 0 0 2px #1c262d;
+  z-index: 2;
+}
+
 .barre-etat {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.8rem 1.5rem 0;
-  font-size: 0.85rem;
-  color: var(--texte-doux);
+  padding: 0.6rem 1.4rem 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--texte);
+  font-variant-numeric: tabular-nums;
+}
+
+.icones-etat {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.icone-wifi {
+  width: 14px;
+  height: 14px;
+  fill: var(--texte);
 }
 
 .reseau {
   display: flex;
   align-items: flex-end;
   gap: 2px;
-  height: 12px;
+  height: 11px;
 }
 
 .reseau i {
   width: 3px;
-  background: var(--texte-doux);
+  background: var(--texte);
   border-radius: 1px;
 }
 
-.reseau i:nth-child(1) { height: 4px; }
-.reseau i:nth-child(2) { height: 6px; }
-.reseau i:nth-child(3) { height: 9px; }
-.reseau i:nth-child(4) { height: 12px; }
+.reseau i:nth-child(1) { height: 3px; }
+.reseau i:nth-child(2) { height: 5px; }
+.reseau i:nth-child(3) { height: 8px; }
+.reseau i:nth-child(4) { height: 11px; }
+
+.batterie {
+  position: relative;
+  width: 20px;
+  height: 10px;
+  border: 1.5px solid var(--texte);
+  border-radius: 3px;
+  padding: 1px;
+}
+
+.batterie::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: 2px;
+  width: 2px;
+  height: 4px;
+  border-radius: 0 1px 1px 0;
+  background: var(--texte);
+}
+
+.batterie-niveau {
+  display: block;
+  width: 76%;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--texte);
+}
+
+.pourcentage {
+  font-weight: 400;
+}
+
+/* Barre de navigation par gestes, en bas de l'écran */
+.barre-gestes {
+  position: absolute;
+  bottom: 0.45rem;
+  left: 50%;
+  width: 7.5rem;
+  height: 0.28rem;
+  margin-left: -3.75rem;
+  border-radius: 1rem;
+  background: rgba(243, 245, 246, 0.7);
+  z-index: 2;
+}
 
 /* Un seul écran visible à la fois */
 .ecran {
   position: absolute;
-  inset: 2.5rem 0 0;
+  inset: 2.25rem 0 1.25rem;
   padding: 1.5rem;
   display: none;
   flex-direction: column;
@@ -278,8 +352,22 @@ h1 {
 
 /* Appel en cours */
 #ecran-appel {
-  padding-top: 2.5rem;
-  gap: 0.5rem;
+  padding-top: 1.5rem;
+  gap: 0.4rem;
+  overflow-y: auto;
+}
+
+/* Barre de défilement discrète, aux couleurs du téléphone */
+#ecran-appel,
+#ecran-fin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(243, 245, 246, 0.25) transparent;
+}
+
+.choix,
+.chrono,
+.appel-nom {
+  flex-shrink: 0;
 }
 
 .chrono {
@@ -291,8 +379,9 @@ h1 {
   display: flex;
   align-items: center;
   gap: 5px;
-  height: 3rem;
-  margin-block: 1rem;
+  height: 2.75rem;
+  margin-block: 0.5rem;
+  flex-shrink: 0;
 }
 
 .ondes span {
@@ -318,8 +407,9 @@ h1 {
 }
 
 .sous-titre {
-  min-height: 6.5rem;
-  font-size: 1.2rem;
+  flex-shrink: 0;
+  min-height: 5.5rem;
+  font-size: 1.15rem;
   line-height: 1.45;
   padding: 0.9rem 1rem;
   border-radius: 0.75rem;
@@ -336,38 +426,186 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  margin-block: 0.75rem auto;
+  margin-block: 0.5rem auto;
 }
 
 #ecran-appel .bouton-legende {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
+  flex-shrink: 0;
 }
 
-/* Fin de l'appel */
+/* Écrans peu hauts : le bouton rouge reste visible à côté des choix */
+@media (max-height: 760px) {
+  .appel-nom { font-size: 1.5rem; }
+  #ecran-appel .btn-rond { width: 3.75rem; height: 3.75rem; }
+  #ecran-appel .bouton-legende span { display: none; }
+  #ecran-appel { padding-top: 1rem; }
+  .ondes { height: 2rem; margin-block: 0.25rem; }
+  .sous-titre { min-height: 0; padding: 0.7rem 0.9rem; font-size: 1.05rem; }
+  #ecran-appel .btn-choix { padding-block: 0.6rem; }
+}
+
+/* Choix pendant l'appel */
+.btn-choix {
+  font: inherit;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border-radius: 0.75rem;
+  border: 2px solid rgba(243, 245, 246, 0.25);
+  background: rgba(243, 245, 246, 0.08);
+  color: var(--texte);
+  text-align: left;
+  cursor: pointer;
+  animation: apparaitre 0.25s ease-out;
+}
+
+.btn-choix:hover {
+  border-color: var(--alerte);
+}
+
+.btn-choix:focus-visible {
+  outline: 3px solid var(--alerte);
+  outline-offset: 2px;
+}
+
+@keyframes apparaitre {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Fin de l'appel et débriefing */
 #ecran-fin {
-  justify-content: center;
+  justify-content: flex-start;
   gap: 1rem;
   overflow-y: auto;
+  text-align: left;
+  align-items: stretch;
+  padding-bottom: 2rem;
 }
 
 .fin-titre {
   font-size: 1.8rem;
   font-weight: 700;
   line-height: 1.2;
+  padding-left: 0.9rem;
+  border-left: 6px solid var(--texte-doux);
 }
+
+#ecran-fin[data-resultat="piege"] .fin-titre { border-color: var(--rouge); }
+#ecran-fin[data-resultat="verifie"] .fin-titre { border-color: var(--alerte); }
+#ecran-fin[data-resultat="sure"] .fin-titre { border-color: var(--vert); }
 
 .fin-message {
   color: var(--texte-doux);
 }
 
+#debriefing {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bloc h2 {
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+  color: var(--alerte);
+}
+
+.bloc p,
+.bloc li {
+  color: var(--texte);
+}
+
+blockquote {
+  font-size: 1.15rem;
+  font-style: italic;
+  padding: 0.75rem 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 0.75rem;
+}
+
+.bloc-solde {
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(243, 245, 246, 0.95);
+  color: var(--encre);
+}
+
+.bloc-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.solde-texte {
+  font-size: 1.1rem;
+}
+
+.liste-techniques {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.liste-techniques li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--alerte);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.liste-techniques span {
+  color: var(--texte-doux);
+  font-size: 0.95rem;
+}
+
+.liste-reaction {
+  padding-left: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.score {
+  font-weight: 700;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(243, 245, 246, 0.15);
+}
+
+#btn-recommencer {
+  align-self: center;
+}
+
 /* Petits écrans : le téléphone prend tout l'écran */
 @media (max-width: 480px) {
+  body {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .bandeau-exercice {
+    font-size: 0.85rem;
+    padding-block: 0.7rem;
+  }
+
   .telephone {
+    flex: 1;
+    min-height: 0;
+    height: auto;
     margin: 0;
     max-width: none;
-    height: calc(100vh - 4.5rem);
     border: none;
+    outline: none;
     border-radius: 0;
+  }
+
+  /* Sur un vrai téléphone, on n'imite pas la caméra ni la barre de gestes */
+  .camera,
+  .barre-gestes {
+    display: none;
   }
 }
 
@@ -375,7 +613,8 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .avatar.sonne,
   .ondes.parle span,
-  .notif-sms {
+  .notif-sms,
+  .btn-choix {
     animation: none;
   }
 }
