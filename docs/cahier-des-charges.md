@@ -4,16 +4,16 @@ Fatou Fall · Décembre 2026
 
 ## Le problème et l'objectif
 
-Sous la pression d'un appel, on peut donner un code ou envoyer de l'argent avant d'avoir réfléchi. L'application permet de s'entraîner à résister à un faux appel, sans risque, puis de comprendre la manipulation utilisée.
+Sous la pression d'un appel, on peut donner un code, un numéro ou de l'argent avant d'avoir réfléchi. L'application permet de s'entraîner à résister à un faux appel, sans risque, puis de comprendre la manipulation utilisée.
 
-**Public :** adultes qui utilisent le transfert d'argent sur téléphone, y compris ceux qui préfèrent parler qu'écrire.
+**Public :** adultes qui utilisent le téléphone et le transfert d'argent, y compris ceux qui préfèrent parler qu'écrire.
 
 **Ce qui existe déjà :** ScamDrill et Chaukanna. La différence visée : le wolof et les situations courantes au Sénégal.
 
 ## Version 1
 
-- Un écran d'appel entrant et 3 scénarios enregistrés en français : faux agent de transfert d'argent, faux gain, faux proche en détresse.
-- Des réponses au choix : raccrocher, vérifier, continuer.
+- Un écran d'appel entrant et 3 scénarios en français : faux agent du service client, faux gain, faux proche en détresse.
+- Des réponses au choix : raccrocher, vérifier, céder.
 - Un débriefing : le moment de pression, la technique utilisée et la bonne réaction.
 - Un score simple, gardé sur le téléphone.
 
@@ -23,41 +23,49 @@ Ensuite : les scénarios en wolof, puis la réponse à la voix.
 
 Après chaque appel, l'application note la technique qui a marché : urgence, autorité, appât du gain ou émotion. Après plusieurs scénarios, la personne voit son point faible et reçoit un exercice ciblé. Les résultats restent sur le téléphone.
 
-Plus tard, si le temps le permet : un « vrai appel » parmi les faux, pour apprendre à vérifier sans se méfier de tout, et un bouton « Défie un proche » qui partage le lien d'un scénario.
+## Plus tard, si le temps le permet
 
-## Scénario 1 : l'argent envoyé « par erreur »
+- Un « vrai appel » parmi les faux, pour apprendre à vérifier sans se méfier de tout.
+- Un bouton « Défie un proche » qui partage le lien d'un scénario.
+- Un scénario du lien d'arnaque : un SMS « facture impayée, payez ici » avec un faux lien, puis un appel qui pousse à cliquer.
+- Un bouton « Signaler un appel suspect » : il note la date et l'heure de l'appel et aide à écrire ce que l'appelant a dit et demandé, dans une fiche à lire au service client officiel. La fiche reste sur le téléphone. Un site ne peut pas récupérer le numéro de l'appelant, mais l'opérateur peut souvent retrouver l'appel grâce à la date et à l'heure.
 
-Exercice fictif, sans vraie entreprise. Durée : environ une minute.
+## Scénario 1 : le faux agent et la facture internet
 
-Avant l'appel, un faux SMS s'affiche : « Vous avez reçu 25 000 F. »
+Exercice fictif, sans vraie entreprise. Durée : environ une minute. Techniques : l'autorité et l'urgence. Il vient d'une arnaque réelle observée au Sénégal.
+
+Avant l'appel, un faux SMS s'affiche : « Rappel : votre facture internet est impayée. Coupure prévue aujourd'hui. » L'écran affiche ensuite « Numéro masqué ».
 
 L'appelant :
 
-1. « Bonjour, excusez-moi, je viens de vous envoyer 25 000 francs par erreur. »
-2. « C'est l'argent de l'ordonnance de ma mère, elle attend à la pharmacie. »
-3. « Renvoyez-le maintenant, s'il vous plaît, je n'ai plus de temps. »
+1. « Bonsoir, je suis monsieur Ndiaye, du service client de votre opérateur. »
+2. « Votre facture internet n'est pas payée. Votre connexion sera coupée ce soir. »
+3. « Pour éviter la coupure, donnez-moi le numéro de la personne qui paie la facture du wifi. »
 
 Les choix de la personne :
 
 | Choix | Suite |
 |---|---|
-| « Je vous renvoie l'argent tout de suite » | Débriefing : le SMS était faux, l'argent envoyé était le vôtre. |
-| « Je vérifie d'abord mon solde » | L'appelant insiste, puis le solde montre qu'aucun argent n'est arrivé. |
-| Raccrocher et vérifier | Réaction sûre. Débriefing. |
+| « D'accord, je vous donne son numéro » | Piégé (0 point). L'escroc va appeler la personne qui paie et lui réclamer de l'argent ou un code. |
+| « Je préfère rappeler le service client moi-même » | L'appelant insiste : « La coupure est dans dix minutes ! » La personne peut encore céder, ou raccrocher et appeler le numéro écrit sur sa facture (vérifié, 1 point). |
+| Raccrocher et vérifier | Réaction sûre (2 points). |
 
-**Débriefing :** la pression venait de l'urgence et de l'émotion (la mère malade). Le réflexe : ne rien renvoyer pendant l'appel, vérifier le solde dans l'application ou le menu officiel, et en cas de doute contacter l'opérateur par son numéro officiel. Même si l'argent est bien arrivé, demander à l'opérateur d'annuler l'envoi.
+Raccrocher avec le bouton rouge, à n'importe quel moment, compte comme une réaction sûre.
+
+**Débriefing :** la pression venait de l'autorité (un faux agent officiel) et de l'urgence (la coupure ce soir). Le réflexe : ne jamais donner le numéro ou les informations d'un proche à quelqu'un qui appelle ; un vrai service client a déjà les coordonnées du titulaire de l'abonnement ; raccrocher et rappeler soi-même le numéro officiel écrit sur la facture ; prévenir la personne qui paie la facture.
 
 ## Sécurité et garde-fous
 
 - Afficher clairement que l'appel est un exercice.
-- N'imiter aucune vraie entreprise et ne cloner la voix d'aucune vraie personne.
-- Ne jamais demander de vrai code, numéro ou mot de passe.
+- N'imiter aucune vraie entreprise et ne cloner la voix d'aucune vraie personne. L'interface est celle d'un smartphone générique.
+- Ne jamais demander de vrai code, numéro ou mot de passe : la personne répond seulement avec des boutons.
 - Des scénarios écrits à l'avance : aucune IA ne génère de texte en direct.
+- En attendant les enregistrements, une voix de synthèse du navigateur lit le texte écrit à l'avance.
 - Aucune clé API dans le code, double authentification sur GitHub.
 
 ## Outils gratuits
 
-HTML, CSS et JavaScript ; audios enregistrés avec un téléphone, avec l'accord des personnes ; localStorage pour le score ; GitHub Pages pour l'hébergement.
+HTML, CSS et JavaScript ; audios enregistrés avec un téléphone, avec l'accord des personnes ; voix de synthèse du navigateur en attendant ; localStorage pour le score ; GitHub Pages pour l'hébergement.
 
 ## Planning
 
@@ -72,9 +80,9 @@ HTML, CSS et JavaScript ; audios enregistrés avec un téléphone, avec l'accord
 
 ## Vidéo de démonstration (60 secondes)
 
-1. Le téléphone d'Awa, personnage fictif, sonne : « Je me suis trompé, renvoyez-moi l'argent. »
-2. Elle hésite, puis choisit de vérifier son solde.
-3. Le débriefing montre la technique : l'urgence.
+1. Le téléphone d'Awa, personnage fictif, sonne : « Je suis monsieur Ndiaye, du service client. Votre facture internet n'est pas payée. »
+2. Il réclame le numéro de la personne qui paie le wifi. Awa hésite, puis raccroche et appelle le numéro écrit sur sa facture.
+3. Le débriefing montre les techniques : l'autorité et l'urgence.
 4. La voix off conclut : « Entraînez-vous avant le vrai appel. »
 
 ## Organisation du dépôt
@@ -105,6 +113,15 @@ simulateur-arnaques/
 6. Ajouter les scénarios 2 et 3, puis le tableau « Qu'est-ce qui m'a piégé ? ».
 7. Tester avec de vraies personnes, noter les résultats sans leurs noms, corriger.
 8. Finaliser le README : problème, lien, captures, vidéo, limites. Le wolof vient ensuite.
+
+## Avancement
+
+- ✅ Étape 1 : dépôt préparé, double authentification activée.
+- ✅ Étape 2 : scénario 1 écrit (les enregistrements audio restent à faire ; une voix de synthèse les remplace en attendant).
+- ✅ Étape 3 : écran d'appel, sonnerie, décrocher, raccrocher.
+- ✅ Étape 4 : choix, débriefing et score.
+- ✅ Étape 5 : en ligne sur https://fatoufall737.github.io/simulateur-arnaques/
+- 🚧 Étape 6 : scénarios 2 et 3, tableau « Qu'est-ce qui m'a piégé ? ».
 
 ## Bonnes habitudes
 
