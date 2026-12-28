@@ -1,0 +1,24 @@
+# Secrets : jamais dans le dépôt
+.env
+.env.*
+*.key
+secrets/
+
+# Enregistrements bruts : collectes, vrais appels, prises non validées
+# (seuls les audios finaux, enregistrés avec consentement, vont dans audio/fr et audio/wo)
+enregistrements-bruts/
+collecte/
+*.raw.mp3
+*.raw.wav
+
+# Notes de tests avec des noms de personnes
+docs/tests-prives/
+
+# Fichiers système
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Éditeur
+.vscode/
+*.swp
