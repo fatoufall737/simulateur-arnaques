@@ -1,0 +1,381 @@
+/* Simulateur d'arnaques vocales : feuille de style */
+
+:root {
+  --fond-page: #c9d3d6;
+  --ecran: #16242e;
+  --ecran-clair: #22384a;
+  --texte: #f3f5f6;
+  --texte-doux: #a9b8c2;
+  --alerte: #f5c542;
+  --encre: #1b1b1b;
+  --vert: #2fb463;
+  --rouge: #e0453a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  background: var(--fond-page);
+  color: var(--encre);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Bandeau « Exercice », en ruban de chantier */
+.bandeau-exercice {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--encre);
+  background:
+    repeating-linear-gradient(-45deg, var(--encre) 0 10px, transparent 10px 20px) top / 100% 6px no-repeat,
+    repeating-linear-gradient(-45deg, var(--encre) 0 10px, transparent 10px 20px) bottom / 100% 6px no-repeat,
+    var(--alerte);
+  padding-block: 0.9rem;
+}
+
+/* Le téléphone */
+.telephone {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  height: min(780px, calc(100vh - 6rem));
+  min-height: 560px;
+  margin: 1.25rem auto;
+  border-radius: 2.5rem;
+  border: 10px solid #0d1418;
+  background: linear-gradient(180deg, var(--ecran-clair), var(--ecran) 55%);
+  color: var(--texte);
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgba(13, 20, 24, 0.35);
+}
+
+.barre-etat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1.5rem 0;
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}
+
+.reseau {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.reseau i {
+  width: 3px;
+  background: var(--texte-doux);
+  border-radius: 1px;
+}
+
+.reseau i:nth-child(1) { height: 4px; }
+.reseau i:nth-child(2) { height: 6px; }
+.reseau i:nth-child(3) { height: 9px; }
+.reseau i:nth-child(4) { height: 12px; }
+
+/* Un seul écran visible à la fois */
+.ecran {
+  position: absolute;
+  inset: 2.5rem 0 0;
+  padding: 1.5rem;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ecran.actif {
+  display: flex;
+}
+
+/* Accueil */
+#ecran-accueil {
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+h1 {
+  font-size: 2.4rem;
+  line-height: 1.1;
+}
+
+.accroche {
+  color: var(--texte-doux);
+  max-width: 28ch;
+}
+
+.fiche-scenario {
+  width: 100%;
+  padding: 1rem;
+  border-left: 4px solid var(--alerte);
+  background: rgba(255, 255, 255, 0.06);
+  text-align: left;
+}
+
+.fiche-titre {
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.fiche-duree {
+  color: var(--texte-doux);
+  font-size: 0.95rem;
+}
+
+.petit {
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+  max-width: 30ch;
+}
+
+/* Boutons */
+.btn {
+  font: inherit;
+  font-weight: 700;
+  border: none;
+  border-radius: 0.75rem;
+  padding: 0.9rem 1.4rem;
+  cursor: pointer;
+}
+
+.btn-principal {
+  background: var(--alerte);
+  color: var(--encre);
+}
+
+.btn:focus-visible,
+.btn-rond:focus-visible,
+.choix button:focus-visible {
+  outline: 3px solid var(--alerte);
+  outline-offset: 3px;
+}
+
+/* Histoire du narrateur */
+#ecran-intro {
+  justify-content: center;
+}
+
+.narration {
+  font-size: 1.5rem;
+  line-height: 1.4;
+  max-width: 18ch;
+}
+
+/* Faux SMS */
+#ecran-sms {
+  justify-content: flex-start;
+  padding-top: 2rem;
+}
+
+.notif-sms {
+  width: 100%;
+  padding: 0.9rem 1.1rem;
+  border-radius: 1rem;
+  background: rgba(243, 245, 246, 0.95);
+  color: var(--encre);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  animation: descendre 0.35s ease-out;
+}
+
+.notif-expediteur {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.notif-texte {
+  font-size: 1.1rem;
+}
+
+@keyframes descendre {
+  from { transform: translateY(-120%); }
+  to { transform: translateY(0); }
+}
+
+/* Appel entrant */
+#ecran-sonnerie {
+  justify-content: space-between;
+  padding-block: 3rem 3.5rem;
+}
+
+.appel-statut {
+  color: var(--texte-doux);
+}
+
+.avatar {
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 3rem;
+  font-weight: 700;
+  background: var(--ecran-clair);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+.avatar.sonne {
+  animation: pulsation 1.4s ease-out infinite;
+}
+
+@keyframes pulsation {
+  0% { box-shadow: 0 0 0 0 rgba(47, 180, 99, 0.55); }
+  100% { box-shadow: 0 0 0 1.75rem rgba(47, 180, 99, 0); }
+}
+
+.appel-nom {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.boutons-appel {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+}
+
+.bouton-legende {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--texte-doux);
+}
+
+.btn-rond {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  border: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.btn-rond svg {
+  width: 2rem;
+  height: 2rem;
+  fill: #fff;
+}
+
+.btn-rond.vert { background: var(--vert); }
+.btn-rond.rouge { background: var(--rouge); }
+
+/* Appel en cours */
+#ecran-appel {
+  padding-top: 2.5rem;
+  gap: 0.5rem;
+}
+
+.chrono {
+  color: var(--texte-doux);
+  font-variant-numeric: tabular-nums;
+}
+
+.ondes {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 3rem;
+  margin-block: 1rem;
+}
+
+.ondes span {
+  width: 6px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--texte-doux);
+}
+
+.ondes.parle span {
+  background: var(--vert);
+  animation: onde 0.9s ease-in-out infinite;
+}
+
+.ondes.parle span:nth-child(2) { animation-delay: 0.15s; }
+.ondes.parle span:nth-child(3) { animation-delay: 0.3s; }
+.ondes.parle span:nth-child(4) { animation-delay: 0.45s; }
+.ondes.parle span:nth-child(5) { animation-delay: 0.6s; }
+
+@keyframes onde {
+  0%, 100% { height: 8px; }
+  50% { height: 2.75rem; }
+}
+
+.sous-titre {
+  min-height: 6.5rem;
+  font-size: 1.2rem;
+  line-height: 1.45;
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(0, 0, 0, 0.3);
+  width: 100%;
+}
+
+.sous-titre:empty {
+  background: transparent;
+}
+
+.choix {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-block: 0.75rem auto;
+}
+
+#ecran-appel .bouton-legende {
+  margin-bottom: 1.5rem;
+}
+
+/* Fin de l'appel */
+#ecran-fin {
+  justify-content: center;
+  gap: 1rem;
+  overflow-y: auto;
+}
+
+.fin-titre {
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.fin-message {
+  color: var(--texte-doux);
+}
+
+/* Petits écrans : le téléphone prend tout l'écran */
+@media (max-width: 480px) {
+  .telephone {
+    margin: 0;
+    max-width: none;
+    height: calc(100vh - 4.5rem);
+    border: none;
+    border-radius: 0;
+  }
+}
+
+/* Moins d'animations si la personne l'a demandé */
+@media (prefers-reduced-motion: reduce) {
+  .avatar.sonne,
+  .ondes.parle span,
+  .notif-sms {
+    animation: none;
+  }
+}
