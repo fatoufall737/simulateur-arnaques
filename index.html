@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulateur d'arnaques vocales (exercice)</title>
+  <meta name="description" content="S'entraîner à résister aux arnaques par téléphone, sans aucun risque.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Toujours visible : on rappelle que c'est un exercice -->
+  <div class="bandeau-exercice" role="note">
+    <strong>Exercice</strong> : ceci n'est pas un vrai appel. On ne vous demandera jamais de code ni de mot de passe.
+  </div>
+
+  <main class="telephone">
+    <div class="barre-etat" aria-hidden="true">
+      <span>19:00</span>
+      <span class="reseau"><i></i><i></i><i></i><i></i></span>
+    </div>
+
+    <!-- 1. Accueil -->
+    <section id="ecran-accueil" class="ecran actif">
+      <h1>Le faux appel</h1>
+      <p class="accroche">Entraînez-vous à résister à une arnaque par téléphone, sans aucun risque.</p>
+      <div class="fiche-scenario">
+        <p class="fiche-titre" id="accueil-titre"></p>
+        <p class="fiche-duree" id="accueil-duree"></p>
+      </div>
+      <button id="btn-commencer" class="btn btn-principal">Commencer l'exercice</button>
+      <p class="petit">Activez le son. Toutes les phrases s'affichent aussi en sous-titres.</p>
+    </section>
+
+    <!-- 2. Histoire racontée par le narrateur -->
+    <section id="ecran-intro" class="ecran">
+      <p class="narration" id="narration" aria-live="polite"></p>
+    </section>
+
+    <!-- 3. Faux SMS -->
+    <section id="ecran-sms" class="ecran">
+      <div class="notif-sms" role="status">
+        <span class="notif-expediteur" id="sms-expediteur"></span>
+        <span class="notif-texte" id="sms-texte"></span>
+      </div>
+    </section>
+
+    <!-- 4. Appel entrant -->
+    <section id="ecran-sonnerie" class="ecran">
+      <p class="appel-statut">Appel entrant…</p>
+      <div class="avatar sonne" aria-hidden="true">?</div>
+      <p class="appel-nom" id="appelant-affichage"></p>
+      <div class="boutons-appel">
+        <div class="bouton-legende">
+          <button id="btn-refuser" class="btn-rond rouge" aria-label="Raccrocher">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.870 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.996.996 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.670c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg>
+          </button>
+          <span>Raccrocher</span>
+        </div>
+        <div class="bouton-legende">
+          <button id="btn-decrocher" class="btn-rond vert" aria-label="Décrocher">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.020l-2.2 2.2z"/></svg>
+          </button>
+          <span>Décrocher</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Appel en cours -->
+    <section id="ecran-appel" class="ecran">
+      <p class="appel-nom" id="appel-nom-en-cours"></p>
+      <p class="chrono" id="chrono">00:00</p>
+      <div class="ondes" id="ondes" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p class="sous-titre" id="sous-titre" aria-live="polite"></p>
+      <div class="choix" id="choix"></div>
+      <div class="bouton-legende">
+        <button id="btn-raccrocher" class="btn-rond rouge" aria-label="Raccrocher">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.996.996 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg>
+        </button>
+        <span>Raccrocher</span>
+      </div>
+    </section>
+
+    <!-- 6. Fin de l'appel et débriefing -->
+    <section id="ecran-fin" class="ecran">
+      <p class="fin-titre" id="fin-titre"></p>
+      <p class="fin-message" id="fin-message"></p>
+      <div id="debriefing"></div>
+      <button id="btn-recommencer" class="btn btn-principal">Recommencer</button>
+    </section>
+  </main>
+
+  <script src="js/scenarios.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
