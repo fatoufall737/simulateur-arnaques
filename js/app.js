@@ -2,7 +2,8 @@
 // Déroulé : histoire du narrateur, faux SMS, sonnerie, appel, choix, débriefing et score.
 // Une voix de synthèse provisoire lit le texte tant que les enregistrements n'existent pas.
 
-const scenario = SCENARIOS[0];
+// Le scénario en cours, choisi sur l'écran d'accueil
+let scenario = SCENARIOS[0];
 const $ = (id) => document.getElementById(id);
 
 // Chaque lancement d'appel reçoit un numéro. Quand on raccroche, le numéro change,
@@ -419,22 +420,52 @@ function afficherDebriefing(fin, total) {
 function recommencer() {
   session += 1;
   arreterAudio();
+  afficherListeScenarios();
   afficher("ecran-accueil");
 }
 
-// ---------- Démarrage ----------
+// ---------- Accueil : la liste des scénarios ----------
 
-$("accueil-titre").textContent = scenario.titre;
-$("accueil-duree").textContent = scenario.duree;
+const NOMS_RESULTATS = {
+  piege: "piégé",
+  verifie: "vérifié",
+  sure: "réaction sûre",
+};
 
-$("btn-commencer").addEventListener("click", () => {
+function dernierResultat(idScenario) {
+  const parties = lireHistorique().filter((partie) => partie.scenario === idScenario);
+  return parties.length > 0 ? parties[parties.length - 1].resultat : null;
+}
+
+function afficherListeScenarios() {
+  const liste = $("liste-scenarios");
+  liste.innerHTML = "";
+  SCENARIOS.forEach((s, index) => {
+    const bouton = element("button", "fiche-scenario");
+    bouton.appendChild(element("span", "fiche-numero", `Appel ${index + 1}`));
+    bouton.appendChild(element("span", "fiche-titre", s.titre));
+    const resultat = dernierResultat(s.id);
+    const infos = resultat ? `${s.duree} · Dernier essai : ${NOMS_RESULTATS[resultat]}` : s.duree;
+    bouton.appendChild(element("span", "fiche-duree", infos));
+    bouton.addEventListener("click", () => commencer(s));
+    liste.appendChild(bouton);
+  });
+}
+
+function commencer(choisi) {
+  scenario = choisi;
   // Le navigateur n'autorise le son qu'après un clic : on prépare la sonnerie ici
   if (!contexteAudio) {
     const Contexte = window.AudioContext || window.webkitAudioContext;
     if (Contexte) contexteAudio = new Contexte();
   }
   voixPretes().then(lancerExercice);
-});
+}
+
+// ---------- Démarrage ----------
+
+afficherListeScenarios();
+
 $("btn-decrocher").addEventListener("click", decrocher);
 $("btn-refuser").addEventListener("click", raccrocher);
 $("btn-raccrocher").addEventListener("click", raccrocher);
