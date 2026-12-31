@@ -33,12 +33,9 @@
     <section id="ecran-accueil" class="ecran actif">
       <h1>Le faux appel</h1>
       <p class="accroche">Entraînez-vous à résister à une arnaque par téléphone, sans aucun risque.</p>
-      <div class="fiche-scenario">
-        <p class="fiche-titre" id="accueil-titre"></p>
-        <p class="fiche-duree" id="accueil-duree"></p>
-      </div>
-      <button id="btn-commencer" class="btn btn-principal">Commencer l'exercice</button>
-      <p class="petit">Activez le son. Toutes les phrases s'affichent aussi en sous-titres.</p>
+      <!-- Un bouton par scénario, créé par app.js à partir de scenarios.js -->
+      <div class="liste-scenarios" id="liste-scenarios"></div>
+      <p class="petit">Choisissez un appel. Activez le son : toutes les phrases s'affichent aussi en sous-titres.</p>
     </section>
 
     <!-- 2. Histoire racontée par le narrateur -->
@@ -97,7 +94,7 @@
       <p class="fin-titre" id="fin-titre"></p>
       <p class="fin-message" id="fin-message"></p>
       <div id="debriefing"></div>
-      <button id="btn-recommencer" class="btn btn-principal">Recommencer</button>
+      <button id="btn-recommencer" class="btn btn-principal">Retour aux appels</button>
     </section>
 
     <!-- Barre de navigation par gestes -->
