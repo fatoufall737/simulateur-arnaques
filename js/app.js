@@ -462,6 +462,136 @@ function commencer(choisi) {
   voixPretes().then(lancerExercice);
 }
 
+// ---------- Mon bilan : le tableau « Qu'est-ce qui m'a piégé ? » ----------
+
+// Une technique qui vous a piégé compte 2, une technique qui vous a fait hésiter
+// (vous avez vérifié au lieu de raccrocher tout de suite) compte 1.
+function calculerBilan(historique) {
+  const poids = {};
+  Object.keys(TECHNIQUES).forEach((cle) => (poids[cle] = 0));
+  historique.forEach((partie) => {
+    if (!partie.technique || !(partie.technique in poids)) return;
+    if (partie.resultat === "piege") poids[partie.technique] += 2;
+    if (partie.resultat === "verifie") poids[partie.technique] += 1;
+  });
+  const max = Math.max(...Object.values(poids));
+  const pointFaible = max > 0 ? Object.keys(poids).find((cle) => poids[cle] === max) : null;
+  return { poids, max, pointFaible };
+}
+
+// Le scénario conseillé pour une technique : un appel qui l'utilise et que vous
+// n'avez pas encore réussi (dernier essai différent de « réaction sûre »)
+function scenarioPour(technique) {
+  const candidats = SCENARIOS.map((s, index) => ({ scenario: s, numero: index + 1 }))
+    .filter((c) => c.scenario.techniques.includes(technique));
+  const aRefaire = candidats.find((c) => dernierResultat(c.scenario.id) !== "sure");
+  return aRefaire || candidats[0] || null;
+}
+
+function afficherBilan() {
+  const historique = lireHistorique();
+  const zone = $("bilan");
+  zone.innerHTML = "";
+  reinitialiserEffacer();
+
+  if (historique.length === 0) {
+    zone.appendChild(element("p", "bilan-vide", "Vous n'avez encore fait aucun appel. Faites au moins un exercice pour voir votre bilan."));
+    afficher("ecran-bilan");
+    return;
+  }
+
+  // Score global
+  const total = historique.reduce((somme, partie) => somme + partie.points, 0);
+  const score = element("p", "bilan-score");
+  const fort = document.createElement("strong");
+  fort.textContent = `${total} point${total > 1 ? "s" : ""}`;
+  score.appendChild(fort);
+  score.appendChild(document.createTextNode(` en ${historique.length} appel${historique.length > 1 ? "s" : ""}`));
+  zone.appendChild(score);
+
+  // Point faible et conseil ciblé
+  const { poids, max, pointFaible } = calculerBilan(historique);
+  const encadre = element("div", pointFaible ? "point-faible" : "point-faible aucun");
+  if (pointFaible) {
+    const technique = TECHNIQUES[pointFaible];
+    encadre.appendChild(element("h3", null, `Votre point faible : ${technique.nom.toLowerCase()}`));
+    encadre.appendChild(element("p", null, technique.conseil));
+    const exercice = scenarioPour(pointFaible);
+    if (exercice) {
+      encadre.appendChild(element("p", "exercice", `Exercice conseillé : l'appel ${exercice.numero}, « ${exercice.scenario.titre} ».`));
+    }
+  } else {
+    encadre.appendChild(element("h3", null, "Aucun point faible repéré"));
+    encadre.appendChild(element("p", null, "Vous avez raccroché à chaque fois. Continuez à vous entraîner sur les autres appels."));
+  }
+  zone.appendChild(encadre);
+
+  // Barres : ce qui vous a piégé
+  const bloc = element("div", "bloc");
+  bloc.appendChild(element("h2", null, "Qu'est-ce qui m'a piégé ?"));
+  const barres = element("ul", "barres");
+  Object.keys(TECHNIQUES).forEach((cle) => {
+    const ligne = element("li", "barre-ligne");
+    ligne.appendChild(element("span", null, TECHNIQUES[cle].nom));
+    const fond = element("span", "barre-fond");
+    const plein = element("span", "barre-plein");
+    plein.style.width = max > 0 ? `${(poids[cle] / max) * 100}%` : "0%";
+    fond.appendChild(plein);
+    ligne.appendChild(fond);
+    ligne.appendChild(element("span", "barre-nombre", String(poids[cle])));
+    barres.appendChild(ligne);
+  });
+  bloc.appendChild(barres);
+  bloc.appendChild(element("p", "bilan-legende", "Piégé : 2 points pour la technique. Vérifié après avoir hésité : 1 point."));
+  zone.appendChild(bloc);
+
+  // Dernier résultat de chaque appel
+  const blocAppels = element("div", "bloc");
+  blocAppels.appendChild(element("h2", null, "Mes appels"));
+  const liste = element("ul", "par-appel");
+  SCENARIOS.forEach((s, index) => {
+    const resultat = dernierResultat(s.id);
+    const li = element("li");
+    li.appendChild(element("span", null, `${index + 1}. ${s.titre}`));
+    li.appendChild(element("span", resultat ? `resultat-${resultat}` : "resultat-aucun", resultat ? NOMS_RESULTATS[resultat] : "pas encore fait"));
+    liste.appendChild(li);
+  });
+  blocAppels.appendChild(liste);
+  zone.appendChild(blocAppels);
+
+  afficher("ecran-bilan");
+  $("ecran-bilan").scrollTop = 0;
+}
+
+// Effacer en deux clics, sans fenêtre du navigateur : le premier clic demande confirmation
+let confirmationEffacer = false;
+
+function reinitialiserEffacer() {
+  confirmationEffacer = false;
+  $("btn-effacer").textContent = "Effacer mes résultats";
+  $("btn-effacer").classList.remove("confirmer");
+}
+
+function effacerResultats() {
+  if (!confirmationEffacer) {
+    confirmationEffacer = true;
+    $("btn-effacer").textContent = "Confirmer : tout effacer";
+    $("btn-effacer").classList.add("confirmer");
+    return;
+  }
+  try {
+    localStorage.removeItem(CLE_HISTORIQUE);
+  } catch (erreur) {
+    // Stockage indisponible : rien à effacer
+  }
+  afficherBilan();
+}
+
+function retourAccueil() {
+  afficherListeScenarios();
+  afficher("ecran-accueil");
+}
+
 // ---------- Démarrage ----------
 
 afficherListeScenarios();
@@ -470,3 +600,6 @@ $("btn-decrocher").addEventListener("click", decrocher);
 $("btn-refuser").addEventListener("click", raccrocher);
 $("btn-raccrocher").addEventListener("click", raccrocher);
 $("btn-recommencer").addEventListener("click", recommencer);
+$("btn-bilan").addEventListener("click", afficherBilan);
+$("btn-bilan-retour").addEventListener("click", retourAccueil);
+$("btn-effacer").addEventListener("click", effacerResultats);
