@@ -376,6 +376,8 @@ function raccrocher() {
 function terminerAppel(nomFin) {
   couperAppel();
   const fin = scenario.fins[nomFin];
+  dernierResultatJoue = fin.resultat;
+  $("defi-info").textContent = "";
   const total = enregistrerResultat(fin);
   afficherDebriefing(fin, total);
 }
@@ -652,6 +654,60 @@ function retourAccueil() {
   afficher("ecran-accueil");
 }
 
+// ---------- Défie un proche ----------
+
+// Lien direct vers un appel : .../simulateur-arnaques/?appel=2
+function lienDefi(s) {
+  const numero = SCENARIOS.indexOf(s) + 1;
+  return `${location.origin}${location.pathname}?appel=${numero}`;
+}
+
+let dernierResultatJoue = null;
+
+function messageDefi(s, resultat) {
+  const lien = lienDefi(s);
+  if (resultat === "piege") {
+    return `Je me suis fait piéger par ce faux appel d'entraînement : « ${s.titre} ». Et toi, tu ferais mieux ? ${lien}`;
+  }
+  return `J'ai résisté à ce faux appel d'entraînement : « ${s.titre} ». Et toi, tu te serais fait avoir ? ${lien}`;
+}
+
+async function defierUnProche() {
+  const texte = messageDefi(scenario, dernierResultatJoue);
+  const info = $("defi-info");
+  // Sur téléphone : le menu de partage du système (WhatsApp, SMS, etc.)
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "Simulateur d'arnaques vocales", text: texte });
+      info.textContent = "Défi envoyé !";
+      return;
+    } catch (erreur) {
+      if (erreur.name === "AbortError") return; // la personne a annulé
+    }
+  }
+  // Sur ordinateur : WhatsApp dans un nouvel onglet, et le lien copié
+  window.open(`https://wa.me/?text=${encodeURIComponent(texte)}`, "_blank", "noopener");
+  try {
+    await navigator.clipboard.writeText(texte);
+    info.textContent = "Le message est aussi copié : collez-le où vous voulez.";
+  } catch (erreur) {
+    info.textContent = "";
+  }
+}
+
+// Arrivée par le lien d'un défi : on propose directement l'appel choisi
+function preparerDefi() {
+  const numero = parseInt(new URLSearchParams(location.search).get("appel"), 10);
+  const choisi = SCENARIOS[numero - 1];
+  if (!choisi) return;
+  $("defi-texte").textContent = typo(`Saurez-vous résister à l'appel ${numero} : « ${choisi.titre} » ?`);
+  $("defi").hidden = false;
+  $("btn-relever").addEventListener("click", () => {
+    $("defi").hidden = true;
+    commencer(choisi);
+  });
+}
+
 // Case « Minuteur de pression » de l'accueil, mémorisée dans le navigateur
 function preparerReglageMinuteur() {
   const caseMinuteur = $("reglage-minuteur");
@@ -669,6 +725,7 @@ function preparerReglageMinuteur() {
 
 afficherListeScenarios();
 preparerReglageMinuteur();
+preparerDefi();
 
 $("btn-decrocher").addEventListener("click", decrocher);
 $("btn-refuser").addEventListener("click", raccrocher);
@@ -677,3 +734,4 @@ $("btn-recommencer").addEventListener("click", recommencer);
 $("btn-bilan").addEventListener("click", afficherBilan);
 $("btn-bilan-retour").addEventListener("click", retourAccueil);
 $("btn-effacer").addEventListener("click", effacerResultats);
+$("btn-defier").addEventListener("click", defierUnProche);
