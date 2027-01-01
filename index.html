@@ -33,6 +33,13 @@
     <section id="ecran-accueil" class="ecran actif">
       <h1>Le faux appel</h1>
       <p class="accroche">Entraînez-vous à résister à une arnaque par téléphone, sans aucun risque.</p>
+      <!-- Affiché quand on arrive par le lien d'un défi -->
+      <div class="defi" id="defi" hidden>
+        <p class="defi-titre">Un proche vous lance un défi</p>
+        <p class="defi-texte" id="defi-texte"></p>
+        <button id="btn-relever" class="btn btn-principal">Relever le défi</button>
+      </div>
+
       <!-- Un bouton par scénario, créé par app.js à partir de scenarios.js -->
       <div class="liste-scenarios" id="liste-scenarios"></div>
       <button id="btn-bilan" class="btn btn-secondaire">Mon bilan</button>
@@ -103,6 +110,8 @@
       <p class="fin-titre" id="fin-titre"></p>
       <p class="fin-message" id="fin-message"></p>
       <div id="debriefing"></div>
+      <button id="btn-defier" class="btn btn-secondaire">Défier un proche</button>
+      <p class="defi-info" id="defi-info" aria-live="polite"></p>
       <button id="btn-recommencer" class="btn btn-principal">Retour aux appels</button>
     </section>
 

@@ -668,6 +668,53 @@ blockquote {
   align-self: center;
 }
 
+/* Défi lancé par un proche */
+.defi {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--alerte);
+  color: var(--encre);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.defi[hidden] {
+  display: none;
+}
+
+.defi-titre {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.defi .btn-principal {
+  background: var(--encre);
+  color: var(--alerte);
+  align-self: flex-start;
+}
+
+/* Dans les écrans qui défilent, aucun bloc ne se tasse */
+#ecran-accueil > *,
+#ecran-fin > *,
+#ecran-bilan > * {
+  flex-shrink: 0;
+}
+
+.defi-info {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--texte-doux);
+  min-height: 1.2em;
+}
+
+#btn-defier {
+  align-self: center;
+  width: auto;
+}
+
 /* Bouton secondaire de l'accueil et bouton discret */
 .btn-secondaire {
   width: 100%;
