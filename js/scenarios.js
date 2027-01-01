@@ -3,24 +3,29 @@
 // Exercice fictif : aucune vraie entreprise, aucun vrai numéro, aucune vraie voix clonée.
 // Les fichiers audio sont enregistrés avec l'accord des personnes. Tant qu'un audio
 // n'existe pas, une voix de synthèse lit le texte, toujours affiché en sous-titres.
+// « conseil » : le conseil ciblé affiché dans « Mon bilan » quand cette technique vous piège.
 // « pression: true » marque les phrases où l'appelant met la pression : il parle plus vite.
 
 const TECHNIQUES = {
   urgence: {
     nom: "L'urgence",
     explication: "On vous presse pour que vous agissiez avant de réfléchir.",
+    conseil: "Quand quelqu'un vous presse, c'est le signal pour ralentir. Une vraie urgence survit à un appel de vérification de deux minutes : raccrochez, respirez, puis vérifiez.",
   },
   autorite: {
     nom: "L'autorité",
     explication: "On se fait passer pour quelqu'un d'officiel pour que vous obéissiez.",
+    conseil: "Un titre officiel ne se prouve pas au téléphone. Ne croyez pas le numéro ni le nom annoncé : rappelez vous-même l'organisme avec le numéro écrit sur votre facture ou sur son site officiel.",
   },
   gain: {
     nom: "L'appât du gain",
     explication: "On vous promet de l'argent ou un cadeau pour baisser votre garde.",
+    conseil: "Un vrai gain ne se paie jamais. Si l'on vous demande de l'argent ou un code pour recevoir un cadeau, c'est une arnaque.",
   },
   emotion: {
     nom: "L'émotion",
     explication: "On joue sur la pitié, la peur ou l'amour pour vous faire céder.",
+    conseil: "Plus un appel vous bouleverse, plus il faut vérifier. Raccrochez et appelez directement la personne concernée, ou un autre proche, sur un numéro que vous connaissez.",
   },
 };
 

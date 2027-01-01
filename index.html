@@ -35,6 +35,7 @@
       <p class="accroche">Entraînez-vous à résister à une arnaque par téléphone, sans aucun risque.</p>
       <!-- Un bouton par scénario, créé par app.js à partir de scenarios.js -->
       <div class="liste-scenarios" id="liste-scenarios"></div>
+      <button id="btn-bilan" class="btn btn-secondaire">Mon bilan</button>
       <p class="petit">Choisissez un appel. Activez le son : toutes les phrases s'affichent aussi en sous-titres.</p>
     </section>
 
@@ -95,6 +96,16 @@
       <p class="fin-message" id="fin-message"></p>
       <div id="debriefing"></div>
       <button id="btn-recommencer" class="btn btn-principal">Retour aux appels</button>
+    </section>
+
+    <!-- 7. Mon bilan : le tableau « Qu'est-ce qui m'a piégé ? » -->
+    <section id="ecran-bilan" class="ecran">
+      <h2 class="bilan-titre">Mon bilan</h2>
+      <div id="bilan"></div>
+      <div class="bilan-actions">
+        <button id="btn-bilan-retour" class="btn btn-principal">Retour aux appels</button>
+        <button id="btn-effacer" class="btn btn-lien">Effacer mes résultats</button>
+      </div>
     </section>
 
     <!-- Barre de navigation par gestes -->
