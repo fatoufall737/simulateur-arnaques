@@ -1,73 +1,80 @@
-# Simulateur d'arnaques vocales
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1F2A3C,100:D9580A&height=210&section=header&text=Fatou%20Fall&fontSize=64&fontColor=FAFBFC&fontAlignY=36&desc=D%C3%A9veloppeuse%20web%20junior&descAlignY=58&descSize=20&animation=fadeIn" alt="Fatou Fall, développeuse web junior" width="100%" />
+</p>
 
-> S'entraîner à résister aux arnaques par téléphone, en français puis en wolof.
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=3500&pause=900&color=D9580A&center=true&vCenter=true&width=620&lines=D%C3%A9veloppeuse+web+junior;Je+cr%C3%A9e+des+API+avec+FastAPI;Des+sites+web%2C+des+donn%C3%A9es%2C+de+l%27IA;Form%C3%A9e+%C3%A0+l%27IA+et+au+cloud;Bas%C3%A9e+%C3%A0+Dakar%2C+S%C3%A9n%C3%A9gal" alt="Développeuse web junior, je crée des API avec FastAPI, formée à l'IA et au cloud" />
+</p>
 
-**▶ Essayer le simulateur : https://fatoufall737.github.io/simulateur-arnaques/**
+<p align="center">
+  <a href="https://fatoufall737.github.io">
+    <img src="https://img.shields.io/badge/Voir%20mon%20portfolio-D9580A?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Voir mon portfolio" height="42" />
+  </a>
+</p>
 
-⚠️ **Ceci est un exercice.** Aucun appel n'est réel, aucune vraie entreprise n'est imitée, et le simulateur ne demande jamais de code, de numéro ou de mot de passe.
+<p align="center">
+  <a href="https://www.linkedin.com/in/fatou-fall-b60616310"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="mailto:falltoufa109@gmail.com"><img src="https://img.shields.io/badge/E--mail-1F2A3C?style=flat-square&logo=gmail&logoColor=white" alt="E-mail" /></a>
+  <a href="https://fatoufall737.github.io/CV_Fatou_Fall.pdf"><img src="https://img.shields.io/badge/Mon%20CV-1F2A3C?style=flat-square&logo=readdotcv&logoColor=white" alt="Mon CV" /></a>
+</p>
 
-## Le problème
+<br />
 
-Sous la pression d'un appel, on peut donner un code, un numéro ou de l'argent avant d'avoir réfléchi. Les arnaques par téléphone reposent toujours sur les mêmes leviers : **l'urgence, l'autorité, l'appât du gain et l'émotion**. On les reconnaît facilement à froid, beaucoup moins quand le téléphone sonne et qu'une voix vous presse.
+### À propos
 
-## L'idée
+Diplômée d'une licence en développement d'applications web et mobile, je me forme à l'intelligence artificielle et au cloud à la Sonatel Academy, à Dakar. Je crée des applications web, des API REST et des services cloud, et j'aime les projets qui se mesurent : un résultat chiffré vaut mieux qu'une promesse.
 
-Le simulateur vous fait vivre un faux appel, sans risque :
+<br />
 
-1. Une voix off raconte la situation, puis un faux SMS arrive.
-2. Le téléphone sonne. Vous décrochez.
-3. L'appelant vous raconte une histoire et vous met la pression.
-4. Vous choisissez : **raccrocher**, **vérifier** ou **céder**.
-5. Un débriefing vous montre le moment de pression, les techniques utilisées et la bonne réaction.
+### Ce que je construis
 
-C'est un exercice d'évacuation incendie, pas un détecteur de fumée : on s'entraîne à l'avance pour avoir les bons réflexes le jour du vrai appel.
+**Applications web** · interfaces en HTML, CSS et JavaScript, reliées à une base de données
+**API back-end** · API REST sécurisées avec FastAPI et PostgreSQL, testées avec pytest
+**Cloud** · sites sans serveur sur AWS (S3, CloudFront, Lambda, DynamoDB)
+**Data et IA** · préparation de données, machine learning, agents et assistants vocaux
 
-## Scénarios
+<br />
 
-| Scénario | Techniques | État |
-|---|---|---|
-| Le faux agent et la facture internet | Autorité + urgence | ✅ En ligne |
-| Le faux gain | Appât du gain | 🚧 À venir |
-| Le faux proche en détresse | Émotion | 🚧 À venir |
+### Projets à la une
 
-Le scénario 1 vient d'une arnaque réelle observée au Sénégal : un faux agent du service client appelle, souvent en numéro masqué, annonce une facture internet impayée et réclame le numéro de la personne qui paie l'abonnement.
+**[API atelier de couture](https://github.com/fatoufall737/api-atelier-couture)**
+API REST pour un tailleur à Dakar : clients, mesures, commandes, paiements, livraisons et statistiques. Authentification JWT, gestion des rôles, 96 tests automatiques.
+<sub>FastAPI · PostgreSQL · SQLAlchemy · Alembic · Docker</sub>
 
-## Ce que le simulateur n'est pas
+**[Jaay](https://github.com/harounambaye/jaay)**
+Vitrine en ligne pour les vendeuses du marché Tilène : une photo et un vocal suffisent pour mettre un produit en vente. Site sans serveur pour moins de 0,01 $ par mois.
+<sub>AWS S3 · CloudFront · Lambda · DynamoDB · Rekognition</sub>
 
-Il ne détecte pas les vrais appels d'arnaque et n'a accès ni aux appels ni aux numéros de la personne. Un site web ne peut pas lire le journal d'appels d'un téléphone, et c'est une bonne chose pour la vie privée.
+**[Détection de fraude bancaire](https://github.com/Damstat/detection-fraude-projet4)**
+Modèle qui repère les fraudes parmi 284 807 transactions par carte : 68 fraudes détectées sur 95 dans le jeu de test.
+<sub>Python · scikit-learn · XGBoost · SMOTE</sub>
 
-## Sécurité
+**[Assistant vocal de FAQ Woyofal](https://github.com/harounambaye/assistant-vocal-faq)**
+On pose une question à voix haute, en français ou en wolof ; l'assistant retrouve la réponse dans la FAQ et la lit.
+<sub>faster-whisper · Embeddings · Edge TTS · Gradio</sub>
 
-- Scénarios écrits à l'avance : aucune IA ne génère de texte en direct.
-- Voix enregistrées avec le consentement des personnes ; aucune voix réelle clonée. En attendant les enregistrements, une voix de synthèse du navigateur lit le texte.
-- Aucune vraie entreprise imitée ; l'interface est celle d'un smartphone générique.
-- Les réponses se font avec des boutons : la personne ne tape jamais de code ni de numéro.
-- Le score reste dans le navigateur de la personne ; rien n'est envoyé nulle part.
-- Aucune clé, aucun numéro réel, aucun enregistrement de vrai appel dans ce dépôt.
+<p align="center"><a href="https://fatoufall737.github.io/#projets">Voir les 11 projets sur mon portfolio</a></p>
 
-## Technologies
+<br />
 
-- HTML, CSS et JavaScript, sans framework.
-- **Web Speech API** pour la voix de synthèse provisoire, avec une voix distincte pour le narrateur et l'appelant.
-- **Web Audio API** pour la sonnerie, générée par le navigateur sans fichier audio.
-- **localStorage** pour le score, gardé sur l'appareil.
-- **GitHub Pages** pour l'hébergement.
+### Technologies
 
-## Organisation du code
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=html,css,js,python,fastapi,postgres,mysql,sqlite,docker,aws,linux,git,github,vscode&perline=7" alt="HTML, CSS, JavaScript, Python, FastAPI, PostgreSQL, MySQL, SQLite, Docker, AWS, Linux, Git, GitHub, VS Code" />
+</p>
 
-- `js/scenarios.js` : le contenu des scénarios (histoire, répliques, choix, fins, débriefing). Ajouter un scénario ne demande pas de toucher au code.
-- `js/app.js` : le déroulé de l'appel, les voix, la sonnerie, le débriefing et le score.
-- `docs/cahier-des-charges.md` : le cahier des charges du projet.
+<br />
 
-## État du projet
+### Mes contributions
 
-Le scénario 1 est en ligne et fonctionne de bout en bout. Prochaines étapes : les scénarios 2 et 3, le tableau « Qu'est-ce qui m'a piégé ? », des tests avec de vraies personnes, puis la version en wolof.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/fatoufall737/fatoufall737/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/fatoufall737/fatoufall737/output/github-contribution-grid-snake.svg" />
+    <img alt="Serpent animé qui parcourt mes contributions GitHub" src="https://raw.githubusercontent.com/fatoufall737/fatoufall737/output/github-contribution-grid-snake.svg" />
+  </picture>
+</p>
 
-## Autrice
-
-**Fatou Fall**, Sonatel Academy (P1 IA)
-[Portfolio](https://fatoufall737.github.io) · [LinkedIn](https://www.linkedin.com/in/fatou-fall-b60616310)
-
-## Licence
-
-MIT
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:D9580A,100:1F2A3C&height=110&section=footer" alt="" width="100%" />
+</p>
