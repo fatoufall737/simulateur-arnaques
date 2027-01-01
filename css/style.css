@@ -723,6 +723,10 @@ blockquote {
   border: 2px solid rgba(243, 245, 246, 0.3);
 }
 
+.btn-secondaire[hidden] {
+  display: none;
+}
+
 .btn-secondaire:hover {
   border-color: var(--alerte);
 }
