@@ -245,4 +245,115 @@ const SCENARIOS = [
       ],
     },
   },
+
+  // ---------- Scénario 3 ----------
+  {
+    id: "faux-proche",
+    langue: "fr",
+    titre: "Le faux proche en détresse",
+    duree: "Environ 1 minute",
+    techniques: ["emotion", "urgence"],
+
+    // Histoire racontée par le narrateur avant l'appel (voix off)
+    intro: [
+      {
+        texte: "Mardi, 13 heures. Vous êtes en pleine pause déjeuner.",
+        audio: "audio/fr/s3-narrateur-1.mp3",
+      },
+      {
+        texte: "Un message arrive d'un numéro que vous ne connaissez pas. Puis le téléphone sonne.",
+        audio: "audio/fr/s3-narrateur-2.mp3",
+      },
+    ],
+
+    // Faux SMS affiché avant l'appel
+    sms: {
+      expediteur: "Numéro inconnu",
+      texte: "Salut, c'est moi, j'ai changé de numéro. Enregistre celui-ci.",
+    },
+
+    // Ce qui s'affiche sur l'écran d'appel entrant (jamais un vrai numéro)
+    appelant: {
+      affichage: "Numéro inconnu",
+    },
+
+    // L'appel, découpé en moments
+    etapes: {
+      debut: {
+        repliques: [
+          {
+            texte: "Allô ? C'est moi… J'ai un gros problème, j'ai perdu mon téléphone, j'appelle d'un autre numéro.",
+            audio: "audio/fr/s3-appelant-1.mp3",
+          },
+          {
+            texte: "Maman a fait un malaise, elle est à l'hôpital. Il faut payer les médicaments tout de suite.",
+            audio: "audio/fr/s3-appelant-2.mp3",
+            pression: true,
+          },
+          {
+            texte: "Envoie-moi 50 000 francs sur ce numéro, vite. Et n'en parle à personne pour l'instant, je t'expliquerai.",
+            audio: "audio/fr/s3-appelant-3.mp3",
+            pression: true,
+          },
+        ],
+        choix: [
+          { texte: "D'accord, j'envoie tout de suite", suite: "fin:piege" },
+          { texte: "Attends… qui est à l'appareil ? Dis-moi ton prénom", suite: "insiste" },
+          { texte: "Raccrocher et rappeler sur son numéro habituel", suite: "fin:sure", raccroche: true },
+        ],
+      },
+
+      insiste: {
+        repliques: [
+          {
+            texte: "Tu ne reconnais même pas ma voix ? Je n'ai pas le temps pour ça, maman souffre !",
+            audio: "audio/fr/s3-appelant-4.mp3",
+            pression: true,
+          },
+        ],
+        choix: [
+          { texte: "Pardon, j'envoie l'argent", suite: "fin:piege" },
+          { texte: "Je raccroche et je rappelle sur son numéro habituel", suite: "fin:verifie", raccroche: true },
+        ],
+      },
+    },
+
+    // Les trois issues possibles
+    fins: {
+      piege: {
+        resultat: "piege",
+        points: 0,
+        titre: "Vous vous êtes fait piéger",
+        message: "Ce n'était pas votre proche, et votre mère allait bien. L'escroc a inventé l'urgence et vous a demandé le secret pour que vous ne vérifiiez pas. Les 50 000 F sont perdus.",
+        technique: "emotion",
+      },
+      verifie: {
+        resultat: "verifie",
+        points: 1,
+        titre: "Bien vu : vous avez vérifié",
+        message: "En rappelant votre proche sur son numéro habituel, vous apprenez que tout va bien et que votre mère est à la maison. Poser une question était un bon réflexe ; la prochaine fois, raccrochez dès qu'on vous réclame de l'argent dans l'urgence.",
+        technique: "urgence",
+      },
+      sure: {
+        resultat: "sure",
+        points: 2,
+        titre: "Réaction sûre",
+        message: "Vous avez raccroché et rappelé votre proche sur son numéro habituel : tout le monde va bien. C'est le meilleur réflexe face à un proche « en détresse ».",
+        technique: null,
+      },
+    },
+
+    // Débriefing affiché après chaque fin
+    debriefing: {
+      momentPression: "« Envoie-moi 50 000 francs sur ce numéro, vite. Et n'en parle à personne. »",
+      techniques: ["emotion", "urgence"],
+      explication: "L'escroc joue sur l'amour et l'inquiétude (l'émotion), vous presse d'agir tout de suite (l'urgence) et vous demande le secret pour vous empêcher de vérifier. Le « nouveau numéro » explique pourquoi vous ne reconnaissez ni le numéro, ni vraiment la voix.",
+      bonneReaction: [
+        "Ne jamais envoyer d'argent pendant l'appel, même pour un proche qui semble en danger.",
+        "Raccrocher, puis rappeler le proche sur son numéro habituel, ou appeler un autre membre de la famille.",
+        "Poser une question que seul le vrai proche connaît.",
+        "Se méfier de tout appel qui demande le secret : un vrai proche n'a pas besoin que vous cachiez son problème.",
+      ],
+    },
+  },
 ];
