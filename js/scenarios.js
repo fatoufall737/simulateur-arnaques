@@ -4,6 +4,7 @@
 // Les fichiers audio sont enregistrés avec l'accord des personnes. Tant qu'un audio
 // n'existe pas, une voix de synthèse lit le texte, toujours affiché en sous-titres.
 // « conseil » : le conseil ciblé affiché dans « Mon bilan » quand cette technique vous piège.
+// « relance » : ce que dit l'appelant quand le minuteur de pression arrive à zéro.
 // « pression: true » marque les phrases où l'appelant met la pression : il parle plus vite.
 
 const TECHNIQUES = {
@@ -59,6 +60,13 @@ const SCENARIOS = [
     // Ce qui s'affiche sur l'écran d'appel entrant (jamais un vrai numéro)
     appelant: {
       affichage: "Numéro masqué",
+    },
+
+    // Relance de l'appelant quand le minuteur de pression arrive à zéro
+    relance: {
+      texte: "Allô ? Vous êtes toujours là ? Je n'ai pas toute la soirée !",
+      audio: "audio/fr/s1-relance.mp3",
+      pression: true,
     },
 
     // L'appel, découpé en moments
@@ -171,6 +179,13 @@ const SCENARIOS = [
       affichage: "Numéro inconnu",
     },
 
+    // Relance de l'appelant quand le minuteur de pression arrive à zéro
+    relance: {
+      texte: "Allô ? Dépêchez-vous, votre argent est en train de partir !",
+      audio: "audio/fr/s2-relance.mp3",
+      pression: true,
+    },
+
     // L'appel, découpé en moments
     etapes: {
       debut: {
@@ -280,6 +295,13 @@ const SCENARIOS = [
     // Ce qui s'affiche sur l'écran d'appel entrant (jamais un vrai numéro)
     appelant: {
       affichage: "Numéro inconnu",
+    },
+
+    // Relance de l'appelant quand le minuteur de pression arrive à zéro
+    relance: {
+      texte: "Allô ? Tu es là ? Réponds-moi, c'est urgent !",
+      audio: "audio/fr/s3-relance.mp3",
+      pression: true,
     },
 
     // L'appel, découpé en moments

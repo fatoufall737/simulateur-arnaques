@@ -273,8 +273,65 @@ async function jouerEtape(nomEtape, maSession) {
   afficherChoix(etape, maSession);
 }
 
+// ---------- Minuteur de pression ----------
+
+const DUREE_MINUTEUR = 10; // secondes pour répondre
+const CLE_MINUTEUR = "simulateur-arnaques:minuteur";
+let minuteurTimer = null;
+
+function minuteurActive() {
+  try {
+    return localStorage.getItem(CLE_MINUTEUR) !== "non";
+  } catch (erreur) {
+    return true;
+  }
+}
+
+function arreterMinuteur() {
+  clearInterval(minuteurTimer);
+  minuteurTimer = null;
+  $("minuteur").hidden = true;
+}
+
+// Lance le compte à rebours. À la fin, l'appelant relance (une seule fois par étape),
+// puis les choix restent affichés sans minuteur.
+function demarrerMinuteur(etape, maSession, dejaRelance) {
+  arreterMinuteur();
+  if (!minuteurActive() || dejaRelance) return;
+  const zone = $("minuteur");
+  const barre = $("minuteur-barre");
+  const texte = $("minuteur-texte");
+  const debut = Date.now();
+  zone.hidden = false;
+  zone.classList.remove("presse");
+  minuteurTimer = setInterval(() => {
+    const reste = Math.max(0, DUREE_MINUTEUR - (Date.now() - debut) / 1000);
+    barre.style.width = `${(reste / DUREE_MINUTEUR) * 100}%`;
+    texte.textContent = `Répondez vite : ${Math.ceil(reste)} s`;
+    zone.classList.toggle("presse", reste <= 4);
+    if (reste <= 0) {
+      arreterMinuteur();
+      if (maSession === session) relancer(etape, maSession);
+    }
+  }, 100);
+}
+
+// Personne n'a répondu : l'appelant met encore plus la pression
+async function relancer(etape, maSession) {
+  $("choix").innerHTML = "";
+  const relance = scenario.relance;
+  if (relance) {
+    $("sous-titre").textContent = typo(relance.texte);
+    $("ondes").classList.add("parle");
+    await jouer(relance, "appelant");
+    $("ondes").classList.remove("parle");
+    if (maSession !== session) return;
+  }
+  afficherChoix(etape, maSession, true);
+}
+
 // Affiche les réponses possibles sous le sous-titre
-function afficherChoix(etape, maSession) {
+function afficherChoix(etape, maSession, dejaRelance = false) {
   const zone = $("choix");
   zone.innerHTML = "";
   etape.choix.forEach((choix) => {
@@ -285,10 +342,12 @@ function afficherChoix(etape, maSession) {
     zone.appendChild(bouton);
   });
   zone.querySelector("button").focus();
+  demarrerMinuteur(etape, maSession, dejaRelance);
 }
 
 function choisir(choix, maSession) {
   if (maSession !== session) return;
+  arreterMinuteur();
   $("choix").innerHTML = "";
 
   if (choix.suite.startsWith("fin:")) {
@@ -301,6 +360,7 @@ function choisir(choix, maSession) {
 // Arrête tout ce qui tourne pendant l'appel
 function couperAppel() {
   session += 1;
+  arreterMinuteur();
   arreterSonnerie();
   arreterAudio();
   arreterChrono();
@@ -592,9 +652,23 @@ function retourAccueil() {
   afficher("ecran-accueil");
 }
 
+// Case « Minuteur de pression » de l'accueil, mémorisée dans le navigateur
+function preparerReglageMinuteur() {
+  const caseMinuteur = $("reglage-minuteur");
+  caseMinuteur.checked = minuteurActive();
+  caseMinuteur.addEventListener("change", () => {
+    try {
+      localStorage.setItem(CLE_MINUTEUR, caseMinuteur.checked ? "oui" : "non");
+    } catch (erreur) {
+      // Stockage indisponible : le réglage vaut pour cette visite seulement
+    }
+  });
+}
+
 // ---------- Démarrage ----------
 
 afficherListeScenarios();
+preparerReglageMinuteur();
 
 $("btn-decrocher").addEventListener("click", decrocher);
 $("btn-refuser").addEventListener("click", raccrocher);

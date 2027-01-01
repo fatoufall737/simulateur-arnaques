@@ -177,7 +177,7 @@ body {
 
 /* Accueil */
 #ecran-accueil {
-  justify-content: center;
+  justify-content: safe center;
   gap: 1.1rem;
   overflow-y: auto;
 }
@@ -475,6 +475,63 @@ h1 {
   .ondes { height: 2rem; margin-block: 0.25rem; }
   .sous-titre { min-height: 0; padding: 0.7rem 0.9rem; font-size: 1.05rem; }
   #ecran-appel .btn-choix { padding-block: 0.6rem; }
+}
+
+/* Minuteur de pression */
+.minuteur {
+  width: 100%;
+  flex-shrink: 0;
+  margin-top: 0.4rem;
+}
+
+.minuteur[hidden] {
+  display: none;
+}
+
+.minuteur-texte {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--alerte);
+  text-align: left;
+  margin-bottom: 0.3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.minuteur-fond {
+  height: 0.45rem;
+  border-radius: 1rem;
+  background: rgba(243, 245, 246, 0.12);
+  overflow: hidden;
+}
+
+.minuteur-barre {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: 1rem;
+  background: var(--alerte);
+}
+
+.minuteur.presse .minuteur-texte { color: var(--rouge); }
+.minuteur.presse .minuteur-barre { background: var(--rouge); }
+
+/* Réglage de l'accueil */
+.reglage {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  font-size: 0.9rem;
+  color: var(--texte-doux);
+  text-align: left;
+  cursor: pointer;
+}
+
+.reglage input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--alerte);
+  flex-shrink: 0;
 }
 
 /* Choix pendant l'appel */

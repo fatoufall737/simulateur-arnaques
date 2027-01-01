@@ -36,6 +36,10 @@
       <!-- Un bouton par scénario, créé par app.js à partir de scenarios.js -->
       <div class="liste-scenarios" id="liste-scenarios"></div>
       <button id="btn-bilan" class="btn btn-secondaire">Mon bilan</button>
+      <label class="reglage">
+        <input type="checkbox" id="reglage-minuteur" checked>
+        <span>Minuteur de pression : 10 secondes pour répondre</span>
+      </label>
       <p class="petit">Choisissez un appel. Activez le son : toutes les phrases s'affichent aussi en sous-titres.</p>
     </section>
 
@@ -81,6 +85,10 @@
         <span></span><span></span><span></span><span></span><span></span>
       </div>
       <p class="sous-titre" id="sous-titre" aria-live="polite"></p>
+      <div class="minuteur" id="minuteur" hidden>
+        <p class="minuteur-texte" id="minuteur-texte" aria-live="off">Répondez vite : 10 s</p>
+        <div class="minuteur-fond"><span class="minuteur-barre" id="minuteur-barre"></span></div>
+      </div>
       <div class="choix" id="choix"></div>
       <div class="bouton-legende">
         <button id="btn-raccrocher" class="btn-rond rouge" aria-label="Raccrocher">
