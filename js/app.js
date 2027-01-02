@@ -708,6 +708,38 @@ function preparerDefi() {
   });
 }
 
+// ---------- Application installable ----------
+
+// Le service worker garde une copie de l'application pour l'utiliser hors connexion.
+// Il ne fonctionne qu'en ligne (https), pas en ouvrant le fichier directement.
+function preparerApplication() {
+  const enLigne = location.protocol === "https:" || location.hostname === "localhost";
+  if ("serviceWorker" in navigator && enLigne) {
+    navigator.serviceWorker.register("sw.js").catch(() => {
+      // Pas de mode hors connexion : l'application marche quand même en ligne
+    });
+  }
+
+  // Android / Chrome : on propose notre propre bouton « Installer »
+  let demandeInstallation = null;
+  const bouton = $("btn-installer");
+  window.addEventListener("beforeinstallprompt", (evenement) => {
+    evenement.preventDefault();
+    demandeInstallation = evenement;
+    bouton.hidden = false;
+  });
+  bouton.addEventListener("click", async () => {
+    if (!demandeInstallation) return;
+    demandeInstallation.prompt();
+    await demandeInstallation.userChoice;
+    demandeInstallation = null;
+    bouton.hidden = true;
+  });
+  window.addEventListener("appinstalled", () => {
+    bouton.hidden = true;
+  });
+}
+
 // Case « Minuteur de pression » de l'accueil, mémorisée dans le navigateur
 function preparerReglageMinuteur() {
   const caseMinuteur = $("reglage-minuteur");
@@ -726,6 +758,7 @@ function preparerReglageMinuteur() {
 afficherListeScenarios();
 preparerReglageMinuteur();
 preparerDefi();
+preparerApplication();
 
 $("btn-decrocher").addEventListener("click", decrocher);
 $("btn-refuser").addEventListener("click", raccrocher);

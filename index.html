@@ -9,6 +9,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <!-- Application installable : icônes et fichier de description -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#16242e">
+  <link rel="icon" type="image/png" href="icones/favicon-48.png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 </head>
 <body>
   <!-- Toujours visible : on rappelle que c'est un exercice -->
@@ -43,6 +48,7 @@
       <!-- Un bouton par scénario, créé par app.js à partir de scenarios.js -->
       <div class="liste-scenarios" id="liste-scenarios"></div>
       <button id="btn-bilan" class="btn btn-secondaire">Mon bilan</button>
+      <button id="btn-installer" class="btn btn-secondaire" hidden>Installer l'application sur mon téléphone</button>
       <label class="reglage">
         <input type="checkbox" id="reglage-minuteur" checked>
         <span>Minuteur de pression : 10 secondes pour répondre</span>
