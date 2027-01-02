@@ -48,7 +48,12 @@
       <!-- Un bouton par scénario, créé par app.js à partir de scenarios.js -->
       <div class="liste-scenarios" id="liste-scenarios"></div>
       <button id="btn-bilan" class="btn btn-secondaire">Mon bilan</button>
-      <button id="btn-installer" class="btn btn-secondaire" hidden>Installer l'application sur mon téléphone</button>
+      <button id="btn-installer" class="btn btn-secondaire">📲 Installer l'application sur mon téléphone</button>
+      <div class="aide-installation" id="aide-installation" hidden>
+        <p class="aide-titre" id="aide-titre"></p>
+        <ol class="aide-etapes" id="aide-etapes"></ol>
+        <button id="btn-aide-fermer" class="btn btn-lien">Fermer</button>
+      </div>
       <label class="reglage">
         <input type="checkbox" id="reglage-minuteur" checked>
         <span>Minuteur de pression : 10 secondes pour répondre</span>

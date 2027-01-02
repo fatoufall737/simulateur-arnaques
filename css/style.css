@@ -715,6 +715,38 @@ blockquote {
   width: auto;
 }
 
+/* Aide à l'installation, selon le téléphone */
+.aide-installation {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: rgba(243, 245, 246, 0.95);
+  color: var(--encre);
+  text-align: left;
+}
+
+.aide-installation[hidden] {
+  display: none;
+}
+
+.aide-titre {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.aide-etapes {
+  padding-left: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.aide-installation .btn-lien {
+  color: var(--encre);
+  margin-top: 0.4rem;
+  padding-left: 0;
+}
+
 /* Bouton secondaire de l'accueil et bouton discret */
 .btn-secondaire {
   width: 100%;

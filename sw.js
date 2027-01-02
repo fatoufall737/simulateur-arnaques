@@ -1,7 +1,7 @@
 // Service worker : garde une copie de l'application sur le téléphone
 // pour qu'elle fonctionne même sans connexion internet.
 // Changer VERSION à chaque mise à jour pour que les téléphones récupèrent les nouveaux fichiers.
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = `simulateur-arnaques-${VERSION}`;
 
 const FICHIERS = [
