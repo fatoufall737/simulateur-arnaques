@@ -720,24 +720,103 @@ function preparerApplication() {
     });
   }
 
-  // Android / Chrome : on propose notre propre bouton « Installer »
-  let demandeInstallation = null;
+  // Le bouton « Installer » est toujours visible, sauf si l'application est déjà installée
   const bouton = $("btn-installer");
+  const dejaInstallee = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  bouton.hidden = dejaInstallee;
+
+  // Chrome et Edge sur Android ou ordinateur : installation en un clic
+  let demandeInstallation = null;
   window.addEventListener("beforeinstallprompt", (evenement) => {
     evenement.preventDefault();
     demandeInstallation = evenement;
-    bouton.hidden = false;
   });
+
   bouton.addEventListener("click", async () => {
-    if (!demandeInstallation) return;
-    demandeInstallation.prompt();
-    await demandeInstallation.userChoice;
-    demandeInstallation = null;
-    bouton.hidden = true;
+    if (demandeInstallation) {
+      demandeInstallation.prompt();
+      const choix = await demandeInstallation.userChoice;
+      demandeInstallation = null;
+      if (choix.outcome === "accepted") bouton.hidden = true;
+      return;
+    }
+    // Les autres navigateurs : on explique les étapes adaptées au téléphone
+    afficherAideInstallation();
   });
+
   window.addEventListener("appinstalled", () => {
     bouton.hidden = true;
+    $("aide-installation").hidden = true;
   });
+  $("btn-aide-fermer").addEventListener("click", () => {
+    $("aide-installation").hidden = true;
+  });
+}
+
+// Étapes d'installation selon le téléphone et le navigateur
+function etapesInstallation() {
+  const ua = navigator.userAgent;
+  const iphone = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (iphone) {
+    return {
+      titre: "Sur iPhone, avec Safari :",
+      etapes: [
+        "Ouvrez ce lien dans Safari (l'application avec une boussole bleue).",
+        "Touchez le bouton Partager : le carré avec une flèche vers le haut, en bas de l'écran.",
+        "Faites défiler et touchez « Sur l'écran d'accueil ».",
+        "Touchez « Ajouter » en haut à droite. L'icône « Faux appel » apparaît sur votre écran.",
+      ],
+    };
+  }
+  if (/SamsungBrowser/i.test(ua)) {
+    return {
+      titre: "Avec Samsung Internet :",
+      etapes: [
+        "Touchez le menu ☰ (trois traits), en bas à droite de l'écran.",
+        "Touchez « Ajouter une page à » puis « Écran d'accueil ».",
+        "Touchez « Ajouter ». L'icône « Faux appel » apparaît sur votre écran.",
+      ],
+    };
+  }
+  if (/OPR|Opera/i.test(ua)) {
+    return {
+      titre: "Avec Opera :",
+      etapes: [
+        "Touchez le menu ⋮ (trois points).",
+        "Touchez « Ajouter à » puis « Écran d'accueil ».",
+        "Confirmez. L'icône « Faux appel » apparaît sur votre écran.",
+      ],
+    };
+  }
+  if (/Android/i.test(ua)) {
+    return {
+      titre: "Sur Android :",
+      etapes: [
+        "Le plus simple : ouvrez ce lien dans Chrome.",
+        "Touchez le menu ⋮ (trois points), en haut à droite.",
+        "Touchez « Installer l'application » ou « Ajouter à l'écran d'accueil ».",
+        "Confirmez. L'icône « Faux appel » apparaît sur votre écran.",
+      ],
+    };
+  }
+  return {
+    titre: "Sur ordinateur :",
+    etapes: [
+      "Ouvrez ce lien dans Chrome ou Edge.",
+      "Cliquez sur l'icône d'installation à droite de la barre d'adresse, ou sur le menu ⋮ puis « Installer ».",
+      "Pour l'avoir sur votre téléphone, ouvrez le même lien sur le téléphone.",
+    ],
+  };
+}
+
+function afficherAideInstallation() {
+  const { titre, etapes } = etapesInstallation();
+  $("aide-titre").textContent = titre;
+  const liste = $("aide-etapes");
+  liste.innerHTML = "";
+  etapes.forEach((etape) => liste.appendChild(element("li", null, etape)));
+  $("aide-installation").hidden = false;
+  $("aide-installation").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 // Case « Minuteur de pression » de l'accueil, mémorisée dans le navigateur
